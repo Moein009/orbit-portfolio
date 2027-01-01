@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="هرآنچه برای شناخت، یادگیری و کاوش جهان هستی نیاز داری.">
+  <title>Orbit — فراتر از اکنون ببین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro');
+          window.__orbitIntroFailsafe = setTimeout(() => {
+            document.documentElement.classList.remove('intro', 'intro-play');
+          }, 5000);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    @font-face{font-family:"InterVar";font-style:normal;font-weight:100 900;font-display:block;src:url(assets/fonts/inter-var.woff2) format("woff2")}
+    :root{
+      --u:max(min(calc(100vw / 1563),calc(100vh / 460)),0.80px);
+      --ink:#fff;--ink-mark:rgba(255,255,255,.98);--ink-nav:rgba(255,255,255,.91);--ink-sub:rgba(255,255,255,.50);--ink-pill:rgba(255,255,255,.88);--ink-dark:#000;
+      --hairline:rgba(255,255,255,.98);--glass-bg:rgba(255,255,255,.12);--glass-line:rgba(255,255,255,.15);--r-btn:calc(10 * var(--u));
+      --section-x:clamp(22px,7.5vw,132px);--section-y:clamp(90px,11vw,180px);--content-max:1440px;
+      --surface-line:rgba(255,255,255,.10);--surface-glass:rgba(255,255,255,.055);--accent-violet:#9382FF;--accent-mint:#A6E8D2;
+    }
+    @supports(height:100dvh){:root{--u:max(min(calc(100vw / 1563),calc(100dvh / 460)),0.80px)}}
+    @supports not (width:max(1px,1vw)){:root{--u:calc(100vw / 1563)}}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{min-height:100%;margin:0}
+    html{background:#000;scroll-behavior:smooth;scroll-padding-top:24px}
+    body{background:#000;color:#fff;overflow-x:hidden;font-family:"Vazirmatn","Inter",sans-serif;font-optical-sizing:none;font-feature-settings:"kern" 1,"calt" 1;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+    body.modal-open{overflow:hidden}
+    a{color:inherit}
+    button,input,textarea{font:inherit}
+    button{color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #9b8cff;outline-offset:3px;border-radius:4px}
+    .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .latin{font-family:"InterVar","Inter","Helvetica Neue",Arial,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+    .eyebrow{display:inline-flex;align-items:center;gap:11px;color:rgba(255,255,255,.58);font-size:12px;letter-spacing:.04em;font-weight:500}
+    .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent-violet);display:inline-block}
+    .section{position:relative;padding:var(--section-y) var(--section-x);isolation:isolate;overflow:hidden}
+    .section-inner{width:min(100%,var(--content-max));margin-inline:auto;position:relative;z-index:2}
+    .section-title{font-size:clamp(34px,5.2vw,76px);line-height:1.32;letter-spacing:-.055em;font-weight:520;margin:24px 0 18px;max-width:900px}
+    .section-copy{font-size:clamp(15px,1.25vw,18px);line-height:2.15;color:rgba(255,255,255,.57);max-width:700px;margin:0}
+    .micro-label{font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.38);font-family:"InterVar","Inter",sans-serif;direction:ltr;text-transform:uppercase}
+    .thin-line{height:1px;background:var(--surface-line);width:100%}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:8px;text-decoration:none;white-space:nowrap;border:1px solid transparent;font-weight:550;font-size:13px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;cursor:pointer}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-light{background:#fff;color:#050507;border-color:#fff}
+    .btn-light:hover{background:#e9e9ea;border-color:#e9e9ea}
+    .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.72)}
+    .btn-outline:hover{background:rgba(255,255,255,.09);border-color:#fff}
+    .btn-quiet{background:rgba(255,255,255,.06);border-color:var(--surface-line);color:#fff}
+    .btn-quiet:hover{background:rgba(255,255,255,.11)}
+
+    /* HERO — original measured composition */
+    .frame{height:100vh;height:100svh;min-height:460px;position:relative;overflow:hidden;background:#000;isolation:isolate}
+    .sky{position:absolute;top:calc(-1.5 * var(--u));left:50%;transform:translateX(-50%);width:100%;height:auto;min-height:calc(100% + 1.5 * var(--u));object-fit:cover;object-position:center top;z-index:0;pointer-events:none;user-select:none}
+    .veil{position:absolute;inset:0;background:rgba(0,0,0,.06);z-index:1;pointer-events:none}
+    .screen{position:absolute;top:0;left:50%;transform:translateX(-50%);width:calc(1563 * var(--u));height:calc(1006 * var(--u));z-index:2;pointer-events:none}
+    .hero{position:absolute;left:calc(.9 * var(--u));right:calc(-.9 * var(--u));top:0;text-align:center;pointer-events:none}
+    .bar{position:absolute;left:calc(50% - 495.5 * var(--u));top:calc(7.5 * var(--u));width:calc(983.5 * var(--u));height:calc(36.2 * var(--u));z-index:3;direction:ltr;pointer-events:auto}
+    .brand{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:calc(11.4 * var(--u));color:var(--ink-mark);text-decoration:none;direction:ltr}
+    .brand svg{width:calc(26.9 * var(--u));height:calc(16.6 * var(--u));overflow:visible;flex:none}
+    .brand-word{font-family:"InterVar","Inter",sans-serif;font-size:calc(17.5 * var(--u));font-weight:550;font-variation-settings:'opsz' 22;letter-spacing:0;line-height:1}
+    .links{position:absolute;left:calc(353.8 * var(--u));top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:calc(25.2 * var(--u));direction:rtl}
+    .links a{font-size:calc(11.9 * var(--u));font-weight:450;font-variation-settings:'opsz' 15;letter-spacing:calc(-.30 * var(--u));color:var(--ink-nav);white-space:nowrap;text-decoration:none;transition:color .18s ease}
+    .links a:hover{color:#fff}
+    .actions{position:absolute;right:0;top:0;display:flex;align-items:center;gap:calc(7.8 * var(--u));direction:ltr}
+    .bar .btn{height:calc(36.2 * var(--u));line-height:calc(36.2 * var(--u));padding:0;border-radius:calc(10 * var(--u));font-size:calc(11.9 * var(--u));font-weight:500;font-variation-settings:'opsz' 15;letter-spacing:calc(-.38 * var(--u));text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+    .bar .ghost{width:calc(85.5 * var(--u));background:transparent;color:#fff;border:calc(1 * var(--u)) solid rgba(255,255,255,.98)}
+    .bar .ghost:hover{background:rgba(255,255,255,.10)}
+    .bar .solid{width:calc(88.2 * var(--u));background:#fff;color:#000;border:0;font-size:calc(12.15 * var(--u));font-weight:550;letter-spacing:calc(-.35 * var(--u))}
+    .bar .solid:hover{background:#e9e9ea}
+    .menu{display:none;width:calc(36.2 * var(--u));height:calc(36.2 * var(--u));border-radius:calc(10 * var(--u));border:calc(1 * var(--u)) solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center}
+    .menu:hover{background:rgba(255,255,255,.10)}
+    .menu svg{width:55%;height:55%}
+    .sheet{display:none;position:absolute;top:calc(100% + 9 * var(--u));right:0;min-width:210px;padding:10px;border-radius:14px;background:rgba(18,18,20,.88);border:1px solid rgba(255,255,255,.15);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 18px 44px rgba(0,0,0,.55);direction:rtl}
+    .bar[data-open="true"] .sheet{display:block}
+    .sheet a:not(.btn){display:block;padding:9px 10px;border-radius:9px;color:var(--ink-nav);font-size:14px;font-weight:450;font-variation-settings:'opsz' 15;letter-spacing:-.30px;text-decoration:none}
+    .sheet a:not(.btn):hover{background:rgba(255,255,255,.08);color:#fff}
+    .sheet .solid{display:flex;width:100%;height:38px;margin-top:8px;font-size:14px;font-weight:500;font-variation-settings:'opsz' 15;letter-spacing:-.30px;color:#000}
+    .pill{position:absolute;top:calc(129.6 * var(--u));left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;width:calc(194.5 * var(--u));height:calc(22.4 * var(--u));padding-left:calc(4 * var(--u));padding-right:calc(8.6 * var(--u));border-radius:999px;background:rgba(255,255,255,.12);border:calc(1 * var(--u)) solid rgba(255,255,255,.15);-webkit-backdrop-filter:blur(calc(10 * var(--u)));backdrop-filter:blur(calc(10 * var(--u)));white-space:nowrap;text-decoration:none;transition:background-color .18s ease;pointer-events:auto;direction:ltr}
+    .pill:hover{background:rgba(255,255,255,.17)}
+    .chip{display:inline-flex;align-items:center;justify-content:center;width:calc(33.3 * var(--u));height:calc(14 * var(--u));border-radius:999px;background:#fff;color:#000;font-size:calc(10.2 * var(--u));font-weight:600;font-variation-settings:'opsz' 14;padding-top:calc(1.7 * var(--u));letter-spacing:calc(-.1 * var(--u));line-height:1;flex:none}
+    .pill-label{position:relative;top:calc(1 * var(--u));margin-left:calc(3.4 * var(--u));color:rgba(255,255,255,.88);font-size:calc(12.4 * var(--u));font-weight:450;font-variation-settings:'opsz' 15;letter-spacing:calc(-.48 * var(--u));height:calc(22.4 * var(--u));line-height:calc(22.4 * var(--u));direction:rtl}
+    .pill-arrow{width:calc(9.5 * var(--u));height:calc(8 * var(--u));margin-left:auto;color:rgba(255,255,255,.95);flex:none}
+    .hero h1{position:absolute;left:calc(.6 * var(--u));right:calc(-.6 * var(--u));top:calc(168.5 * var(--u));margin:0;color:#fff;font-size:calc(55 * var(--u));font-weight:545;font-variation-settings:'opsz' 32;line-height:calc(56 * var(--u));letter-spacing:calc(-.76 * var(--u));text-align:center}
+    .ln{display:block;overflow:hidden;padding-bottom:calc(7 * var(--u));margin-bottom:calc(-7 * var(--u))}
+    .ln-i{display:block}
+    .hero p{position:absolute;left:50%;transform:translateX(calc(-50% + .25 * var(--u)));top:calc(292.6 * var(--u));margin:0;width:calc(700 * var(--u));font-size:calc(15.7 * var(--u));font-weight:400;font-variation-settings:'opsz' 20;line-height:calc(24 * var(--u));letter-spacing:calc(-.05 * var(--u));color:rgba(255,255,255,.50);text-align:center}
+    .cta{position:absolute;left:50%;transform:translateX(-50%);top:calc(342.8 * var(--u));display:flex;gap:calc(9.9 * var(--u));direction:ltr}
+    .cta .btn{height:calc(36.4 * var(--u));line-height:calc(36.4 * var(--u));padding:calc(2 * var(--u)) 0 0;border-radius:calc(10 * var(--u));font-size:calc(13.3 * var(--u));font-weight:480;font-variation-settings:'opsz' 16;letter-spacing:calc(-.34 * var(--u));pointer-events:auto}
+    .cta .ghost{width:calc(99.6 * var(--u));background:transparent;color:#fff;border:calc(1 * var(--u)) solid rgba(255,255,255,.98)}
+    .cta .ghost:hover{background:rgba(255,255,255,.10)}
+    .cta .solid{width:calc(96.4 * var(--u));background:#fff;color:#000;border:0}
+    .cta .solid:hover{background:#e9e9ea}
+    .hero a{pointer-events:auto}
+
+    /* Intro choreography */
+    @media(prefers-reduced-motion:no-preference){
+      .intro{--e-reveal:cubic-bezier(.18,.85,.26,1);--e-soft:cubic-bezier(.22,1,.36,1);--e-nav:cubic-bezier(.33,1,.68,1);--rise:calc(10 * var(--u));--rise-lg:calc(13 * var(--u))}
+      .intro .brand,.intro .links a,.intro .actions>.btn,.intro .actions>.menu,.intro .pill,.intro .hero p,.intro .cta .btn{opacity:0}
+      .intro .ln-i{transform:translate3d(0,115%,0)}
+      .intro .brand,.intro .pill,.intro .hero p,.intro .ln-i,.intro .cta .btn{will-change:transform,opacity}
+      .intro-play .brand{animation:i-rise-cy .62s var(--e-nav) 0s both}
+      .intro-play .links a:nth-child(1){animation:i-rise .55s var(--e-nav) .070s both}
+      .intro-play .links a:nth-child(2){animation:i-rise .55s var(--e-nav) .115s both}
+      .intro-play .links a:nth-child(3){animation:i-rise .55s var(--e-nav) .160s both}
+      .intro-play .links a:nth-child(4){animation:i-rise .55s var(--e-nav) .205s both}
+      .intro-play .links a:nth-child(5){animation:i-rise .55s var(--e-nav) .250s both}
+      .intro-play .actions>.btn,.intro-play .actions>.menu{animation:i-rise .55s var(--e-nav) .215s both}
+      .intro-play .actions>.ghost{animation:i-rise .55s var(--e-nav) .160s both}
+      .intro-play .pill{animation:i-pill .62s var(--e-soft) .26s both}
+      .intro-play .ln:nth-child(1) .ln-i{animation:i-line .95s var(--e-reveal) .34s both}
+      .intro-play .ln:nth-child(2) .ln-i{animation:i-line .95s var(--e-reveal) .48s both}
+      .intro-play .hero p{animation:i-sub .70s var(--e-soft) .86s both}
+      .intro-play .cta .btn:nth-child(1){animation:i-btn .62s var(--e-soft) 1s both}
+      .intro-play .cta .btn:nth-child(2){animation:i-btn .62s var(--e-soft) 1.07s both}
+      @keyframes i-rise{from{opacity:0;transform:translate3d(0,var(--rise),0)}to{opacity:1;transform:none}}
+      @keyframes i-rise-cy{from{opacity:0;transform:translateY(-50%) translate3d(0,var(--rise),0)}to{opacity:1;transform:translateY(-50%)}}
+      @keyframes i-pill{from{opacity:0;transform:translateX(-50%) translate3d(0,var(--rise-lg),0) scale(.972)}to{opacity:1;transform:translateX(-50%)}}
+      @keyframes i-sub{from{opacity:0;transform:translateX(calc(-50% + .25 * var(--u))) translate3d(0,var(--rise-lg),0)}to{opacity:1;transform:translateX(calc(-50% + .25 * var(--u)))}}
+      @keyframes i-btn{from{opacity:0;transform:translate3d(0,var(--rise-lg),0) scale(.986)}to{opacity:1;transform:none}}
+      @keyframes i-line{from{transform:translate3d(0,115%,0)}to{transform:none}}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+    /* 02 — beginning of discovery */
+    .beginning{min-height:900px;background:radial-gradient(ellipse at 12% 52%,rgba(75,54,151,.13),transparent 36%),#050507;display:flex;align-items:center}
+    .beginning::before{content:"";position:absolute;left:-18vw;top:50%;width:min(70vw,1000px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 67% 37%,rgba(193,180,255,.33) 0,rgba(115,93,198,.19) 13%,rgba(40,31,76,.48) 37%,rgba(13,12,23,.76) 57%,transparent 70%);filter:blur(2px);opacity:.88;z-index:0}
+    .beginning::after{content:"";position:absolute;left:-8vw;top:18%;width:min(62vw,880px);aspect-ratio:1;border:1px solid rgba(183,169,255,.12);border-radius:50%;transform:rotate(-20deg) scaleY(.42);box-shadow:0 0 0 55px rgba(165,149,245,.018),0 0 0 110px rgba(165,149,245,.014);z-index:0}
+    .beginning-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(50px,9vw,150px);min-height:650px}
+    .planet-scene{min-height:550px;position:relative;display:grid;place-items:center;order:0}
+    .violet-planet{width:min(37vw,480px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 26%,rgba(226,219,255,.55),transparent 11%),radial-gradient(circle at 35% 30%,#625a91 0,#393158 25%,#181526 53%,#07070b 73%);box-shadow:inset -35px -20px 70px rgba(0,0,0,.85),inset 10px 8px 30px rgba(196,183,255,.22),0 0 100px rgba(112,91,209,.17);overflow:hidden;animation:planet-breathe 9s ease-in-out infinite alternate}
+    .violet-planet::before{content:"";position:absolute;inset:8% 12%;border-radius:50%;background:repeating-linear-gradient(155deg,transparent 0 27px,rgba(205,196,255,.055) 29px 31px,transparent 34px 59px);transform:rotate(-12deg);filter:blur(3px)}
+    .violet-planet::after{content:"";position:absolute;inset:-6%;border:1px solid rgba(194,184,255,.42);border-radius:50%;transform:rotate(-22deg) scaleY(.3);box-shadow:0 0 25px rgba(155,138,255,.12)}
+    .planet-orbit{position:absolute;width:125%;height:46%;border:1px solid rgba(177,165,255,.24);border-radius:50%;transform:rotate(-22deg)}
+    .planet-orbit::after{content:"";position:absolute;width:7px;height:7px;left:18%;top:14%;border-radius:50%;background:#c9c1ff;box-shadow:0 0 18px 5px rgba(157,139,255,.55)}
+    .planet-note{position:absolute;bottom:8%;left:4%;font:10px "Inter",sans-serif;letter-spacing:.17em;color:rgba(255,255,255,.35);direction:ltr}
+    .planet-coordinate{position:absolute;top:13%;right:4%;font:10px "Inter",sans-serif;letter-spacing:.13em;color:rgba(255,255,255,.35);direction:ltr}
+    .beginning-copy{max-width:640px}
+    .beginning-copy .section-title{font-size:clamp(38px,5.1vw,74px);max-width:650px}
+    .beginning-copy .secondary-title{font-size:clamp(22px,2.6vw,34px);line-height:1.7;font-weight:500;margin:44px 0 10px;letter-spacing:-.035em}
+    .beginning-copy .secondary-copy{color:rgba(255,255,255,.5);font-size:15px;line-height:2.15;max-width:590px}
+    .orbit-annotation{display:flex;align-items:center;gap:14px;margin-top:36px;color:rgba(255,255,255,.34);font:10px "Inter",sans-serif;letter-spacing:.12em;direction:ltr}
+    .orbit-annotation::before{content:"";width:55px;height:1px;background:rgba(166,232,210,.55)}
+    @keyframes planet-breathe{from{transform:translateY(4px) rotate(-3deg)}to{transform:translateY(-7px) rotate(2deg)}}
+
+    /* reveal utilities */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+    .reveal.in-view{opacity:1;transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.12s}.reveal-delay-2{transition-delay:.24s}.reveal-delay-3{transition-delay:.36s}
+
+    /* 03 — Solar system */
+    .solar{background:#020204;padding-top:145px;padding-bottom:150px}
+    .solar-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:62px}
+    .solar-head .section-title{margin-bottom:12px;max-width:720px}
+    .solar-intro{max-width:420px;padding-bottom:12px}
+    .solar-lab{border-top:1px solid var(--surface-line);border-bottom:1px solid var(--surface-line);padding:30px 0 28px}
+    .orbit-stage{position:relative;width:min(100%,1120px);height:clamp(410px,55vw,650px);margin:0 auto;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 50%,rgba(60,45,105,.13),transparent 45%)}
+    .orbit-stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 14% 24%,rgba(255,255,255,.8) 50%,transparent 60%),radial-gradient(1px 1px at 72% 18%,rgba(255,255,255,.65) 50%,transparent 60%),radial-gradient(1px 1px at 83% 73%,rgba(255,255,255,.6) 50%,transparent 60%),radial-gradient(1px 1px at 29% 82%,rgba(255,255,255,.55) 50%,transparent 60%),radial-gradient(1px 1px at 48% 12%,rgba(255,255,255,.7) 50%,transparent 60%);opacity:.7}
+    .orbit-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    .orbit-svg ellipse{fill:none;stroke:rgba(205,198,255,.13);stroke-width:1;stroke-dasharray:2 8}
+    .sun{position:absolute;left:50%;top:50%;width:clamp(44px,6vw,74px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff3c7 0,#ffdc83 18%,#ff9d41 48%,#bc5229 75%,#542016 100%);box-shadow:0 0 28px 8px rgba(255,164,73,.22),0 0 100px 25px rgba(255,133,59,.12);z-index:2}
+    .sun::after{content:"خورشید";position:absolute;top:calc(100% + 13px);left:50%;transform:translateX(-50%);font-size:11px;color:rgba(255,255,255,.48);white-space:nowrap}
+    .planet-hit{--x:50%;--y:50%;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:42px;height:42px;border:0;background:transparent;border-radius:50%;padding:0;z-index:3;cursor:pointer;display:grid;place-items:center;transition:opacity .25s ease,filter .25s ease}
+    .planet-body{display:block;width:var(--size,14px);height:var(--size,14px);border-radius:50%;position:relative;box-shadow:inset -4px -3px 6px rgba(0,0,0,.55),0 0 12px rgba(255,255,255,.08);transition:transform .25s ease,box-shadow .25s ease}
+    .planet-hit:hover .planet-body{transform:scale(1.3)}
+    .planet-hit[aria-pressed="true"] .planet-body{transform:scale(1.45);box-shadow:0 0 0 5px rgba(147,130,255,.18),0 0 22px 5px rgba(147,130,255,.35),inset -4px -3px 6px rgba(0,0,0,.55)}
+    .planet-hit.dimmed{opacity:.34;filter:saturate(.55)}
+    .mercury{--size:9px;background:radial-gradient(circle at 30% 30%,#cfcac0,#74737a 65%,#45434b)}
+    .venus{--size:15px;background:radial-gradient(circle at 35% 28%,#ffe6a3,#bf8749 58%,#6a422f)}
+    .earth{--size:18px;background:radial-gradient(circle at 30% 25%,#b5f2f1 0 9%,#2b91c7 10% 47%,#24633e 49% 64%,#10335a 68%);}
+    .mars{--size:13px;background:radial-gradient(circle at 35% 28%,#efa07b,#a7472d 60%,#53241e)}
+    .jupiter{--size:31px;background:repeating-linear-gradient(0deg,#b98d69 0 3px,#e0c6a7 3px 6px,#9b6b50 7px 9px);}
+    .jupiter::after{content:"";position:absolute;width:8px;height:5px;border-radius:50%;right:5px;top:55%;background:#a84f39}
+    .saturn{--size:23px;background:radial-gradient(circle at 35% 30%,#f4e2ae,#c1a878 60%,#6c5a45)}
+    .saturn::after{content:"";position:absolute;left:-9px;top:8px;width:41px;height:8px;border:3px solid rgba(206,187,147,.8);border-left-color:rgba(206,187,147,.4);border-right-color:rgba(206,187,147,.4);border-radius:50%;transform:rotate(-18deg)}
+    .uranus{--size:17px;background:radial-gradient(circle at 34% 28%,#d7ffff,#72c8cf 57%,#347b91)}
+    .neptune{--size:17px;background:radial-gradient(circle at 34% 25%,#8db9ff,#2355b8 60%,#142552)}
+    .planet-tooltip{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:10px;color:rgba(255,255,255,.62);white-space:nowrap;pointer-events:none}
+    .solar-info{display:grid;grid-template-columns:minmax(230px,.9fr) minmax(0,2fr);gap:45px;align-items:center;margin-top:42px;min-height:250px}
+    .planet-identity{padding-inline-start:clamp(0px,3vw,50px)}
+    .planet-identity .planet-id{font:10px "Inter",sans-serif;letter-spacing:.22em;color:var(--accent-violet);direction:ltr}
+    .planet-identity h3{font-size:clamp(34px,4vw,55px);font-weight:520;line-height:1.3;margin:13px 0 10px;letter-spacing:-.04em}
+    .planet-identity p{font-size:14px;color:rgba(255,255,255,.54);line-height:2.15;max-width:460px;margin:0}
+    .planet-data{border-right:1px solid rgba(147,130,255,.5);padding-right:clamp(22px,4vw,55px)}
+    .planet-data-top{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:21px}
+    .planet-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .planet-stat{padding-top:15px;border-top:1px solid var(--surface-line)}
+    .planet-stat span{display:block;color:rgba(255,255,255,.42);font-size:11px;margin-bottom:11px}
+    .planet-stat strong{display:block;font-family:"Inter",sans-serif;direction:ltr;text-align:right;font-size:clamp(14px,1.5vw,20px);font-weight:450;color:#fff;letter-spacing:-.03em}
+    .planet-selector{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:36px}
+    .planet-select{border:1px solid rgba(255,255,255,.13);background:transparent;color:rgba(255,255,255,.58);padding:9px 14px;border-radius:5px;font-size:12px;cursor:pointer;transition:all .2s ease}
+    .planet-select:hover,.planet-select[aria-pressed="true"]{border-color:rgba(147,130,255,.75);color:#fff;background:rgba(147,130,255,.1)}
+    .planet-controls{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:15px}
+    .planet-controls button{border:0;background:none;color:rgba(255,255,255,.65);font-size:12px;cursor:pointer;padding:8px 0}
+    .planet-controls button:hover{color:#fff}
+    .model-note{font-size:11px;color:rgba(255,255,255,.32);text-align:center;margin-top:27px}
+
+    /* 04 — cosmic perspective */
+    .cosmos{min-height:960px;background:#030205;display:flex;align-items:center}
+    .cosmos-art{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 74% 40%,rgba(108,70,171,.25),transparent 33%),radial-gradient(ellipse at 36% 70%,rgba(37,67,125,.17),transparent 38%),#030205}
+    .cosmos-art::before{content:"";position:absolute;width:90vw;max-width:1300px;aspect-ratio:1;right:-8%;top:50%;transform:translateY(-50%) rotate(-22deg);border-radius:50%;background:repeating-radial-gradient(ellipse at 49% 50%,transparent 0 24px,rgba(177,139,255,.065) 25px 27px,transparent 29px 48px),radial-gradient(ellipse at 47% 48%,rgba(183,157,255,.22),rgba(88,54,142,.15) 23%,rgba(13,12,31,.1) 48%,transparent 65%);filter:blur(1px);mask-image:radial-gradient(ellipse,black 24%,transparent 72%)}
+    .cosmos-art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 8% 13%,#fff 50%,transparent 70%),radial-gradient(1px 1px at 21% 77%,rgba(255,255,255,.8) 50%,transparent 70%),radial-gradient(1px 1px at 37% 24%,rgba(255,255,255,.65) 50%,transparent 70%),radial-gradient(1px 1px at 58% 16%,rgba(255,255,255,.7) 50%,transparent 70%),radial-gradient(1px 1px at 91% 30%,rgba(255,255,255,.8) 50%,transparent 70%),radial-gradient(1px 1px at 78% 82%,rgba(255,255,255,.7) 50%,transparent 70%),radial-gradient(1px 1px at 48% 91%,rgba(255,255,255,.6) 50%,transparent 70%);opacity:.75}
+    .cosmos-content{position:relative;z-index:1}
+    .cosmos-content .section-title{max-width:900px;font-size:clamp(42px,6.2vw,88px);margin-top:28px}
+    .cosmos-content .section-copy{max-width:580px}
+    .cosmic-label{margin-top:95px;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.43)}
+    .cosmic-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:25px;border-top:1px solid var(--surface-line)}
+    .cosmic-stat{padding:24px 20px 0 26px;border-left:1px solid var(--surface-line);min-height:140px}
+    .cosmic-stat:last-child{border-left:0}
+    .cosmic-stat strong{display:block;font:clamp(27px,3vw,43px) "InterVar","Inter",sans-serif;font-weight:400;letter-spacing:-.06em;direction:ltr;text-align:right;color:#fff;margin-bottom:15px}
+    .cosmic-stat span{font-size:12px;color:rgba(255,255,255,.48);line-height:1.8}
+    .cosmic-stat small{display:block;margin-top:9px;color:rgba(255,255,255,.25);font-size:9px;letter-spacing:.08em}
+
+    /* 05 — orbit experience */
+    .experience{background:#050507}
+    .experience-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:72px}
+    .experience-intro .section-title{margin-bottom:0;max-width:760px}
+    .experience-intro .section-copy{max-width:370px;margin-bottom:7px}
+    .feature-layout{display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:300px 250px;gap:16px}
+    .feature{position:relative;overflow:hidden;border:1px solid var(--surface-line);background:#09090e;padding:28px;min-height:220px;isolation:isolate}
+    .feature h3{font-size:21px;font-weight:500;margin:0 0 9px;letter-spacing:-.03em}
+    .feature p{font-size:12px;color:rgba(255,255,255,.48);line-height:2;max-width:330px;margin:0;position:relative;z-index:2}
+    .feature .micro-label{display:block;margin-bottom:20px}
+    .feature-main{grid-row:span 2;min-height:566px;background:radial-gradient(ellipse at 70% 65%,rgba(82,64,168,.24),transparent 52%),#09090e}
+    .mini-orbit{position:absolute;bottom:-80px;left:-15px;width:90%;height:65%;border:1px solid rgba(164,149,255,.23);border-radius:50%;transform:rotate(-24deg)}
+    .mini-orbit::before,.mini-orbit::after{content:"";position:absolute;inset:13%;border:1px solid rgba(164,149,255,.16);border-radius:50%}
+    .mini-orbit::after{inset:28%}
+    .mini-sun{position:absolute;left:50%;top:50%;width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c2,#f59a48 62%,#7b331e);box-shadow:0 0 36px rgba(255,153,73,.4)}
+    .mini-planet{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#d7eaff,#5369a9 70%);left:20%;top:28%;box-shadow:0 0 16px rgba(147,130,255,.45)}
+    .feature-main .feature-visual{position:absolute;inset:28% 5% 0 0;z-index:0;opacity:.9}
+    .feature-data{background:linear-gradient(145deg,#0d1018,#09090d)}
+    .data-visual{position:absolute;left:26px;bottom:20px;width:48%;height:85px;display:flex;align-items:end;gap:7px;opacity:.8}
+    .data-visual i{display:block;flex:1;background:linear-gradient(to top,rgba(147,130,255,.1),rgba(166,232,210,.65));height:var(--h);border-top:1px solid rgba(255,255,255,.55)}
+    .feature-path{background:linear-gradient(115deg,#0c0d12,#10101a)}
+    .path-visual{position:absolute;left:35px;bottom:25px;display:flex;align-items:center;gap:12px;direction:ltr}
+    .path-visual span{width:8px;height:8px;border:1px solid var(--accent-mint);border-radius:50%;box-shadow:0 0 12px rgba(166,232,210,.35)}
+    .path-visual i{width:34px;height:1px;background:rgba(166,232,210,.35)}
+    .feature-journal{background:radial-gradient(ellipse at 90% 20%,rgba(147,130,255,.2),transparent 50%),#0b0a11}
+    .journal-visual{position:absolute;left:25px;bottom:20px;width:46%;height:84px;border:1px solid rgba(255,255,255,.17);background:linear-gradient(145deg,rgba(147,130,255,.35),rgba(10,10,18,.3));transform:rotate(-5deg)}
+    .journal-visual::after{content:"ORBIT / JOURNAL";position:absolute;bottom:12px;left:12px;font:8px "Inter",sans-serif;letter-spacing:.18em;color:rgba(255,255,255,.65)}
+    .feature-device{background:#0a0d10}
+    .device-visual{position:absolute;left:22px;bottom:17px;width:155px;height:88px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:#111722;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+    .device-visual::after{content:"";position:absolute;width:38px;height:72px;right:-28px;bottom:-8px;border:1px solid rgba(255,255,255,.5);border-radius:6px;background:linear-gradient(160deg,#26324c,#090a0f)}
+    .feature-notebook{background:linear-gradient(135deg,#11100d,#0a0a0d)}
+    .notebook-visual{position:absolute;left:24px;bottom:20px;width:100px;height:74px;border:1px solid rgba(166,232,210,.3);transform:skewY(-9deg);background:repeating-linear-gradient(to bottom,transparent 0 13px,rgba(166,232,210,.2) 14px 15px)}
+
+    /* 06 — Missions */
+    .missions{background:#030305}
+    .missions-top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:55px}
+    .missions-top .section-title{margin-bottom:0}
+    .mission-list{display:grid;gap:12px}
+    .mission-panel{position:relative;min-height:270px;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;overflow:hidden;border:1px solid var(--surface-line);background:#08080d;padding:35px clamp(25px,5vw,72px);isolation:isolate}
+    .mission-panel:nth-child(2){grid-template-columns:1.2fr 1fr;background:#08070d}
+    .mission-panel:nth-child(2) .mission-copy{order:2}
+    .mission-panel:nth-child(2) .mission-art{order:1}
+    .mission-copy{position:relative;z-index:2;max-width:490px}
+    .mission-copy h3{font-size:clamp(25px,3vw,39px);font-weight:500;margin:12px 0 8px;letter-spacing:-.04em}
+    .mission-copy p{font-size:13px;line-height:2;color:rgba(255,255,255,.5);max-width:430px;margin:0 0 23px}
+    .mission-no{font:10px "Inter",sans-serif;color:rgba(255,255,255,.32);letter-spacing:.18em;direction:ltr}
+    .mission-art{position:relative;min-height:205px;overflow:hidden}
+    .mission-art.solar-art{background:radial-gradient(ellipse at 52% 55%,rgba(255,161,74,.15),transparent 50%)}
+    .mission-art.solar-art::before{content:"";position:absolute;width:110px;height:110px;left:48%;top:49%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff3bf,#ff9d3e 50%,#8d3820);box-shadow:0 0 70px rgba(255,149,68,.32)}
+    .mission-art.solar-art::after{content:"";position:absolute;width:78%;height:60%;left:11%;top:20%;border:1px solid rgba(255,255,255,.24);border-radius:50%;transform:rotate(-16deg);box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.018)}
+    .mission-art.galaxy-art{background:radial-gradient(ellipse at center,rgba(135,104,215,.2),transparent 65%)}
+    .galaxy-core{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 20deg,rgba(196,174,255,.0) 0 8deg,rgba(196,174,255,.28) 9deg 10deg,rgba(70,61,131,.04) 16deg 23deg);filter:blur(4px);box-shadow:0 0 55px rgba(147,130,255,.25)}
+    .galaxy-core::after{content:"";position:absolute;inset:42%;background:#e3d9ff;border-radius:50%;box-shadow:0 0 50px 18px rgba(190,170,255,.65)}
+    .mission-art.exo-art{background:radial-gradient(ellipse at 58% 50%,rgba(166,232,210,.11),transparent 55%)}
+    .exo-star{position:absolute;left:50%;top:50%;width:43px;height:43px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff,#a6e8d2 40%,rgba(166,232,210,.05) 72%);box-shadow:0 0 65px 22px rgba(166,232,210,.2)}
+    .exo-orbit{position:absolute;left:50%;top:50%;width:70%;height:48%;transform:translate(-50%,-50%) rotate(-22deg);border:1px solid rgba(166,232,210,.3);border-radius:50%}
+    .exo-world{position:absolute;left:17%;top:29%;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#d1f4e7,#387d87 65%,#172f45);box-shadow:0 0 18px rgba(166,232,210,.35)}
+
+    /* 07 — journal */
+    .journal{background:#07070a}
+    .journal-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:55px}
+    .journal-head .section-title{margin-bottom:0}
+    .journal-featured{display:grid;grid-template-columns:1.08fr .92fr;min-height:420px;border-top:1px solid var(--surface-line);border-bottom:1px solid var(--surface-line);margin-bottom:20px}
+    .featured-art{position:relative;min-height:370px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(200,177,135,.33),transparent 36%),linear-gradient(135deg,#181421,#050509 72%)}
+    .saturn-large{position:absolute;width:min(35vw,360px);aspect-ratio:1;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 29%,#e8d8ae,#aa977a 35%,#4b4144 75%,#14131b);box-shadow:inset -35px -20px 45px rgba(0,0,0,.7),0 0 70px rgba(184,155,111,.15)}
+    .saturn-large::after{content:"";position:absolute;left:-35%;top:37%;width:170%;height:25%;border:18px solid rgba(208,190,155,.72);border-right-color:rgba(208,190,155,.35);border-left-color:rgba(208,190,155,.25);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 20px rgba(225,203,159,.12)}
+    .featured-copy{padding:clamp(28px,5vw,65px);display:flex;flex-direction:column;justify-content:center}
+    .article-category{font-size:11px;color:var(--accent-mint);letter-spacing:.06em}
+    .featured-copy h3{font-size:clamp(30px,4vw,48px);font-weight:500;line-height:1.5;margin:16px 0 12px;letter-spacing:-.045em}
+    .featured-copy p{font-size:13px;line-height:2.1;color:rgba(255,255,255,.5);max-width:450px;margin:0 0 24px}
+    .article-meta{font-size:10px;color:rgba(255,255,255,.36);margin-bottom:24px}
+    .featured-copy .btn{align-self:flex-start}
+    .article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--surface-line)}
+    .article-card{padding:28px 26px 32px;border-left:1px solid var(--surface-line);min-height:225px;display:flex;flex-direction:column}
+    .article-card:last-child{border-left:0}
+    .article-card h3{font-size:20px;line-height:1.7;font-weight:500;margin:13px 0 7px}
+    .article-card p{font-size:12px;line-height:2;color:rgba(255,255,255,.46);margin:0 0 20px}
+    .text-link{margin-top:auto;display:inline-flex;align-items:center;gap:9px;color:rgba(255,255,255,.75);font-size:12px;text-decoration:none;align-self:flex-start}
+    .text-link:hover{color:var(--accent-mint)}
+
+    /* 08 — membership */
+    .pricing{background:#040406}
+    .pricing-head{text-align:center;margin:0 auto 65px;max-width:760px}
+    .pricing-head .section-title{margin-inline:auto}
+    .pricing-head .section-copy{margin-inline:auto}
+    .pricing-grid{display:grid;grid-template-columns:1fr 1.08fr 1fr;align-items:stretch;gap:12px}
+    .price-panel{position:relative;min-height:390px;padding:34px 30px;border:1px solid var(--surface-line);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));display:flex;flex-direction:column}
+    .price-panel.featured{background:radial-gradient(ellipse at 50% 0,rgba(147,130,255,.17),transparent 55%),#0b0a11;border-color:rgba(147,130,255,.36);transform:translateY(-12px)}
+    .price-index{font:10px "Inter",sans-serif;letter-spacing:.18em;color:rgba(255,255,255,.32);direction:ltr}
+    .price-panel h3{font-size:24px;font-weight:500;margin:25px 0 6px}
+    .price{font-size:30px;font-weight:500;letter-spacing:-.05em;margin-bottom:8px}
+    .price-panel p{font-size:12px;line-height:2;color:rgba(255,255,255,.48);min-height:48px;margin:0 0 22px}
+    .price-panel ul{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:12px}
+    .price-panel li{font-size:12px;color:rgba(255,255,255,.68);display:flex;align-items:center;gap:10px}
+    .price-panel li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-mint);box-shadow:0 0 10px rgba(166,232,210,.3)}
+    .price-panel .btn{margin-top:auto;align-self:flex-start}
+    .concept-note{text-align:center;color:rgba(255,255,255,.32);font-size:11px;line-height:2;margin-top:34px}
+
+    /* 09 — contact */
+    .contact{background:radial-gradient(ellipse at 12% 85%,rgba(166,232,210,.08),transparent 30%),radial-gradient(ellipse at 92% 15%,rgba(147,130,255,.12),transparent 34%),#050507}
+    .contact-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(50px,9vw,140px);align-items:start}
+    .contact-copy .section-title{font-size:clamp(39px,5vw,70px)}
+    .contact-annotation{display:flex;align-items:center;gap:12px;margin-top:55px;color:rgba(255,255,255,.35);font:10px "Inter",sans-serif;letter-spacing:.12em;direction:ltr}
+    .contact-annotation::before{content:"";width:45px;height:1px;background:var(--accent-mint)}
+    .contact-form{border-top:1px solid rgba(255,255,255,.2);padding-top:28px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:grid;gap:8px;margin-bottom:19px}
+    .field label{font-size:12px;color:rgba(255,255,255,.65)}
+    .field input,.field textarea{width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.025);color:#fff;border-radius:4px;padding:13px 14px;font-size:13px;outline:none;transition:border-color .2s ease,background .2s ease;direction:rtl}
+    .field input{height:48px}
+    .field textarea{min-height:145px;resize:vertical;line-height:2}
+    .field input:focus,.field textarea:focus{border-color:rgba(147,130,255,.8);background:rgba(147,130,255,.04)}
+    .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.24)}
+    .field [aria-invalid="true"]{border-color:#e58b8b}
+    .field-error{min-height:16px;color:#f0a2a2;font-size:10px}
+    .form-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .form-notice{font-size:10px;color:rgba(255,255,255,.36)}
+    .form-result{display:none;margin-top:22px;padding:18px;border:1px solid rgba(166,232,210,.25);background:rgba(166,232,210,.045)}
+    .form-result.show{display:block}
+    .form-result strong{font-size:13px;color:var(--accent-mint);font-weight:500}
+    .form-result p{font-size:11px;line-height:1.9;color:rgba(255,255,255,.55);margin:7px 0 14px}
+    .form-result pre{white-space:pre-wrap;word-break:break-word;font:12px/1.9 "Vazirmatn",sans-serif;color:rgba(255,255,255,.78);margin:0 0 14px}
+
+    /* 10 — final CTA and footer */
+    .final-cta{min-height:730px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(93,75,157,.25),transparent 50%),#020204;overflow:hidden}
+    .final-cta::before{content:"";position:absolute;width:min(65vw,800px);height:min(65vw,800px);left:50%;top:57%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 30%,#b6c0cf 0,#596174 23%,#232432 57%,#08080d 74%);box-shadow:inset -60px -30px 90px rgba(0,0,0,.8),0 0 95px rgba(147,130,255,.16);opacity:.55}
+    .final-cta::after{content:"";position:absolute;left:50%;top:58%;width:min(90vw,1180px);height:230px;transform:translate(-50%,-50%) rotate(-13deg);border:1px solid rgba(199,190,255,.24);border-radius:50%;box-shadow:0 0 0 27px rgba(199,190,255,.025),0 0 0 76px rgba(199,190,255,.018)}
+    .final-content{position:relative;z-index:2;max-width:850px}
+    .final-content .section-title{font-size:clamp(42px,6vw,82px);margin:24px auto 16px}
+    .final-content .section-copy{margin:0 auto 30px;max-width:580px}
+    .final-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .footer{background:#030305;padding:68px var(--section-x) 28px;border-top:1px solid var(--surface-line)}
+    .footer-inner{width:min(100%,var(--content-max));margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:45px;padding-bottom:60px}
+    .footer-brand{display:flex;align-items:center;gap:11px;text-decoration:none;direction:ltr;width:max-content}
+    .footer-brand svg{width:29px;height:18px}
+    .footer-brand strong{font:600 19px "Inter",sans-serif}
+    .footer-description{font-size:12px;line-height:2;color:rgba(255,255,255,.42);max-width:300px;margin-top:20px}
+    .footer-col h4{font-size:12px;font-weight:550;color:rgba(255,255,255,.78);margin:4px 0 20px}
+    .footer-col a{display:block;text-decoration:none;color:rgba(255,255,255,.42);font-size:11px;margin:0 0 13px;transition:color .2s ease}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid var(--surface-line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(255,255,255,.3);font-size:10px}
+
+    /* overlays: mission launcher, product demo, articles and discovery panels */
+    .overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+    .overlay.open{display:flex}
+    .dialog{position:relative;width:min(100%,980px);max-height:min(90vh,900px);overflow:auto;background:linear-gradient(145deg,#11111a,#07070b 70%);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 100px rgba(0,0,0,.65);padding:clamp(24px,5vw,58px)}
+    .dialog-close{position:absolute;top:18px;left:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.2);background:transparent;border-radius:50%;font-size:20px;cursor:pointer;color:rgba(255,255,255,.7);display:grid;place-items:center}
+    .dialog-close:hover{color:#fff;background:rgba(255,255,255,.08)}
+    .dialog .eyebrow{margin-bottom:15px}
+    .dialog h2{font-size:clamp(29px,4vw,48px);font-weight:520;line-height:1.5;letter-spacing:-.04em;margin:0 0 10px}
+    .dialog-lead{color:rgba(255,255,255,.52);font-size:13px;line-height:2;margin:0 0 30px;max-width:660px}
+    .launch-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center}
+    .launch-graphic{min-height:300px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,rgba(147,130,255,.16),transparent 65%)}
+    .launch-graphic .ring{position:absolute;width:90%;height:45%;border:1px solid rgba(166,232,210,.35);border-radius:50%;transform:rotate(-26deg)}
+    .launch-graphic .ring.r2{width:68%;height:72%;transform:rotate(52deg);border-color:rgba(147,130,255,.32)}
+    .launch-core{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bdadff 30%,#5140a8 75%);box-shadow:0 0 65px rgba(147,130,255,.45)}
+    .launch-choice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:right;padding:17px 18px;margin-bottom:9px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:all .2s ease}
+    .launch-choice:hover,.launch-choice[aria-pressed="true"]{border-color:rgba(147,130,255,.7);background:rgba(147,130,255,.09)}
+    .launch-choice strong{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+    .launch-choice small{font-size:11px;color:rgba(255,255,255,.4)}
+    .launch-choice .choice-no{font:10px "Inter",sans-serif;color:rgba(255,255,255,.35);direction:ltr}
+    .launch-actions{display:flex;align-items:center;gap:15px;margin-top:20px;flex-wrap:wrap}
+    .launch-actions .btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+    .demo-dialog{width:min(100%,1100px);padding:0;overflow:hidden}
+    .demo-top{padding:32px 36px 24px;border-bottom:1px solid var(--surface-line);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+    .demo-top h2{font-size:27px;margin:4px 0}
+    .demo-top p{font-size:11px;color:rgba(255,255,255,.4);margin:0}
+    .demo-tabs{display:flex;gap:0;padding:0 30px;border-bottom:1px solid var(--surface-line);overflow-x:auto}
+    .demo-tab{border:0;border-bottom:2px solid transparent;background:none;color:rgba(255,255,255,.42);font-size:12px;padding:17px 15px;white-space:nowrap;cursor:pointer}
+    .demo-tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accent-violet)}
+    .demo-content{padding:35px;min-height:360px;background:radial-gradient(ellipse at 82% 20%,rgba(147,130,255,.09),transparent 42%)}
+    .demo-content h3{font-size:25px;font-weight:500;margin:0 0 7px}
+    .demo-content>p{font-size:12px;color:rgba(255,255,255,.46);margin:0 0 25px;line-height:2}
+    .demo-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .demo-mini{min-height:130px;border:1px solid var(--surface-line);padding:18px;background:rgba(255,255,255,.025)}
+    .demo-mini strong{display:block;font:24px "Inter",sans-serif;direction:ltr;margin:13px 0 5px;font-weight:400}
+    .demo-mini span{font-size:11px;color:rgba(255,255,255,.42)}
+    .demo-graphic{height:180px;margin-top:20px;border:1px solid var(--surface-line);position:relative;overflow:hidden;background:radial-gradient(ellipse at center,rgba(147,130,255,.16),transparent 55%)}
+    .demo-graphic::before,.demo-graphic::after{content:"";position:absolute;left:50%;top:50%;width:55%;height:70%;border:1px solid rgba(147,130,255,.24);border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg)}
+    .demo-graphic::after{width:34%;height:85%;transform:translate(-50%,-50%) rotate(45deg);border-color:rgba(166,232,210,.2)}
+    .article-dialog{width:min(100%,850px);padding:0}
+    .article-reading{padding:clamp(28px,7vw,80px);max-height:85vh;overflow:auto}
+    .article-reading .article-category{display:block;margin-bottom:15px}
+    .article-reading h2{font-size:clamp(32px,5vw,56px);line-height:1.5;margin:0 0 14px}
+    .article-reading .reading-meta{color:rgba(255,255,255,.35);font-size:11px;padding-bottom:25px;border-bottom:1px solid var(--surface-line);margin-bottom:30px}
+    .article-reading .article-body{font-size:14px;line-height:2.2;color:rgba(255,255,255,.68)}
+    .article-reading .article-body h3{font-size:20px;font-weight:500;color:#fff;margin:32px 0 8px}
+    .article-reading .article-body p{margin:0 0 18px}
+    .article-reading .article-body a{color:var(--accent-mint);text-decoration:underline;text-underline-offset:3px}
+    .related-articles{border-top:1px solid var(--surface-line);margin-top:40px;padding-top:25px}
+    .related-articles h3{font-size:14px;font-weight:500}
+    .related-articles button{background:none;border:0;color:rgba(255,255,255,.6);padding:7px 0;display:block;cursor:pointer;font-size:12px}
+    .related-articles button:hover{color:#fff}
+    .info-dialog{width:min(100%,720px)}
+    .info-orbit{height:180px;position:relative;margin:15px 0 25px;background:radial-gradient(ellipse,rgba(147,130,255,.15),transparent 62%)}
+    .info-orbit::before,.info-orbit::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-20deg);width:70%;height:50%;border:1px solid rgba(166,232,210,.3);border-radius:50%}
+    .info-orbit::after{width:45%;height:80%;transform:translate(-50%,-50%) rotate(55deg);border-color:rgba(147,130,255,.25)}
+    .info-dialog .info-copy{font-size:13px;line-height:2.2;color:rgba(255,255,255,.56)}
+
+    @media(max-width:1023px){
+      :root{--u:calc(100vw / 900)}
+      .screen{width:calc(900 * var(--u));height:calc(1006 * var(--u))}
+      .bar{left:4.2vw;width:91.6vw}
+      .links{display:none}
+      .actions>.solid{display:none}
+      .menu{display:inline-flex}
+      .beginning-grid{gap:35px}
+      .feature-layout{grid-template-rows:280px 230px}
+      .feature-main{min-height:526px}
+    }
+    @media(max-width:640px){
+      :root{--u:calc(100vw / 486);--section-x:22px;--section-y:92px}
+      .screen{width:calc(486 * var(--u));height:calc(1006 * var(--u))}
+      .bar{left:5.2vw;width:89.6vw;top:calc(13 * var(--u))}
+      .bar .btn{font-size:calc(11.9 * var(--u))}
+      .hero p{width:min(calc(560 * var(--u)),88vw);line-height:calc(23 * var(--u));font-size:calc(15 * var(--u))}
+      .pill{padding-right:calc(8 * var(--u))}
+      .hero h1{font-size:calc(40 * var(--u));line-height:calc(48 * var(--u));top:calc(174 * var(--u))}
+      .pill{top:calc(118 * var(--u))}
+      .hero p{top:calc(290 * var(--u))}
+      .cta{top:calc(354 * var(--u))}
+      .cta .btn{font-size:calc(12.5 * var(--u))}
+      .beginning{min-height:0}
+      .beginning-grid{grid-template-columns:1fr;gap:20px;min-height:0}
+      .planet-scene{order:-1;min-height:340px}
+      .violet-planet{width:min(70vw,340px)}
+      .beginning-copy .section-title{font-size:clamp(34px,10vw,50px)}
+      .beginning-copy .secondary-title{margin-top:30px}
+      .solar{padding-top:100px;padding-bottom:100px}
+      .solar-head,.experience-intro,.missions-top,.journal-head{display:block}
+      .solar-intro,.experience-intro .section-copy{margin-top:20px}
+      .orbit-stage{height:390px;width:100%;margin-inline:auto}
+      .solar-info{grid-template-columns:1fr;gap:25px;margin-top:28px}
+      .planet-data{border-right:0;border-top:1px solid rgba(147,130,255,.5);padding:22px 0 0}
+      .planet-stats{grid-template-columns:repeat(2,1fr);row-gap:20px}
+      .planet-selector{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 12px}
+      .planet-select{flex:none}
+      .planet-controls{margin-top:10px}
+      .cosmos{min-height:850px}
+      .cosmos-art::before{width:150vw;right:-70%;top:28%}
+      .cosmic-stats{grid-template-columns:repeat(2,1fr)}
+      .cosmic-stat{min-height:128px;padding:18px 12px;border-bottom:1px solid var(--surface-line)}
+      .cosmic-stat:nth-child(2){border-left:0}
+      .cosmic-stat strong{font-size:30px}
+      .cosmic-label{margin-top:65px}
+      .experience-intro{margin-bottom:40px}
+      .feature-layout{grid-template-columns:1fr;grid-template-rows:auto;gap:10px}
+      .feature,.feature-main{min-height:250px;grid-row:auto}
+      .feature-main{min-height:380px}
+      .feature-main .feature-visual{inset:35% 5% 0 0}
+      .mission-panel,.mission-panel:nth-child(2){grid-template-columns:1fr;min-height:440px;padding:28px 24px}
+      .mission-panel:nth-child(2) .mission-copy,.mission-panel:nth-child(2) .mission-art{order:initial}
+      .mission-art{min-height:185px;grid-row:1}
+      .mission-copy{grid-row:2}
+      .journal-featured{grid-template-columns:1fr}
+      .featured-art{min-height:280px}
+      .saturn-large{width:240px}
+      .featured-copy{padding:28px 8px 35px}
+      .article-grid{grid-template-columns:1fr}
+      .article-card{border-left:0;border-bottom:1px solid var(--surface-line);padding:24px 8px;min-height:0}
+      .pricing-grid{grid-template-columns:1fr;gap:12px}
+      .price-panel{min-height:340px}
+      .price-panel.featured{transform:none}
+      .contact-grid{grid-template-columns:1fr;gap:42px}
+      .form-row{grid-template-columns:1fr;gap:0}
+      .final-cta{min-height:650px}
+      .final-cta::before{width:100vw;height:100vw}
+      .final-cta::after{width:140vw;height:170px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:35px 20px}
+      .footer-grid>div:first-child{grid-column:1/-1}
+      .footer-bottom{display:block;line-height:2.2}
+      .launch-layout{grid-template-columns:1fr;gap:15px}
+      .launch-graphic{min-height:175px}
+      .launch-graphic .ring{width:60%;height:40%}
+      .demo-top{padding:28px 22px 20px}
+      .demo-content{padding:22px}
+      .demo-mini-grid{grid-template-columns:1fr}
+      .demo-mini{min-height:95px}
+      .overlay{padding:10px}
+      .dialog{max-height:94vh;padding:26px 20px}
+      .demo-dialog{padding:0}
+    }
+    @media(max-width:380px){:root{--u:calc(100vw / 470)}}
+    @media(max-width:1023px) and (max-height:520px){:root{--u:min(calc(100vw / 900),calc(100vh / 470))}}
+    @media(min-aspect-ratio:3/1){
+      .sky{top:auto;bottom:0;height:auto;min-height:0;width:100%;min-width:100%}
+      .veil{background:linear-gradient(to bottom,rgba(0,0,0,.82) 0%,rgba(0,0,0,.72) 55%,rgba(0,0,0,.18) 100%)}
+    }
+    @media(max-width:640px){.frame{min-height:390px}}
+  </style>
+</head>
+<body>
+  <section class="frame" id="home" aria-label="صفحه آغاز Orbit">
+    <video class="sky" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/0bf7409c-9fa2-4bef-a49d-34903dcc91ad.png" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4b73c700-3112-4c07-bd48-0af2893dff7c.mp4"></video>
+    <div class="veil"></div>
+    <header class="bar" id="site-bar" data-open="false">
+      <a class="brand" href="#home" aria-label="Orbit — صفحه اصلی">
+        <svg viewBox="0 0 26.9 16.6" fill="none" aria-hidden="true">
+          <ellipse cx="13.25" cy="8.4" rx="13.2" ry="2.9" transform="rotate(-25 13.25 8.4)" stroke="currentColor" stroke-width="1.25"/>
+          <circle cx="13.25" cy="8.4" r="8.8" fill="#000"/>
+          <circle cx="13.25" cy="8.4" r="8.1" fill="currentColor"/>
+          <ellipse cx="13.25" cy="8.4" rx="13.2" ry="2.9" transform="rotate(-25 13.25 8.4)" stroke="#000" stroke-width="0.9" stroke-dasharray="28.2 28.2"/>
+          <ellipse cx="13.25" cy="8.4" rx="13.2" ry="2.9" transform="rotate(-25 13.25 8.4)" stroke="currentColor" stroke-width="1.25" stroke-dasharray="28.2 28.2"/>
+        </svg>
+        <span class="brand-word">Orbit</span>
+      </a>
+      <nav class="links" aria-label="ناوبری اصلی">
+        <a href="#about">درباره ما</a><a href="#features">تجربه Orbit</a><a href="#pricing">مسیرها</a><a href="#contact">ارتباط</a><a href="#blog">مجله</a>
+      </nav>
+      <div class="actions">
+        <a class="btn ghost" href="#try" data-open-launcher>شروع رایگان</a>
+        <a class="btn solid" href="#demo" data-open-demo>درخواست دمو</a>
+        <button class="menu" id="menu-btn" aria-label="منو" aria-expanded="false" aria-controls="menu-sheet">
+          <svg viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav class="sheet" id="menu-sheet" aria-label="منو">
+        <a href="#about">درباره ما</a><a href="#features">تجربه Orbit</a><a href="#pricing">مسیرها</a><a href="#contact">ارتباط</a><a href="#blog">مجله</a>
+        <a class="btn solid" href="#demo" data-open-demo>درخواست دمو</a>
+      </nav>
+    </header>
+    <div class="screen">
+      <main class="hero">
+        <a class="pill" href="#about" aria-label="فراتر از معمول؛ آغاز کشف">
+          <span class="chip">تازه</span><span class="pill-label">فراتر از معمول</span>
+          <svg class="pill-arrow" viewBox="0 0 9.5 8" fill="none" aria-hidden="true"><path d="M.7 4h8.1M5.6.75 8.85 4 5.6 7.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <h1><span class="ln"><span class="ln-i">فراتر از اکنون ببین</span></span><span class="ln"><span class="ln-i">ستارگان را کشف کن</span></span></h1>
+        <p>هرآنچه برای شناخت، یادگیری و کاوش جهان هستی نیاز داری.</p>
+        <div class="cta"><a class="btn ghost" href="#explore">جهان را کشف کن</a><a class="btn solid" href="#try" data-open-launcher>شروع کاوش</a></div>
+      </main>
+    </div>
+  </section>
+
+  <main>
+    <!-- 02 / ABOUT -->
+    <section class="section beginning" id="about">
+      <div class="section-inner beginning-grid">
+        <div class="planet-scene reveal" aria-label="تصویر انتزاعی یک سیاره بنفش">
+          <div class="planet-orbit"></div><div class="violet-planet"></div>
+          <span class="planet-coordinate">RA 18h 36m / DEC +38°</span><span class="planet-note">FIG. 01 — A WORLD BEYOND</span>
+        </div>
+        <div class="beginning-copy reveal reveal-delay-1">
+          <span class="eyebrow">جهانی فراتر از تصور</span>
+          <h2 class="section-title">کنجکاوی، آغاز تمام کشف‌هاست.</h2>
+          <p class="section-copy">جهان هستی مجموعه‌ای از پرسش‌های بی‌پایان است. از نخستین نگاه به آسمان تا کشف دنیاهای دوردست، هر پاسخ دریچه‌ای تازه به سوی ناشناخته‌ها باز می‌کند.</p>
+          <h3 class="secondary-title">قرار نیست فقط تماشا کنی؛ قرار است کشف کنی.</h3>
+          <p class="secondary-copy">Orbit مفهومی برای تبدیل اطلاعات پیچیده کیهانی به تجربه‌ای روشن، تعاملی و الهام‌بخش است؛ فضایی برای شناخت سیاره‌ها، دنبال‌کردن پرسش‌های علمی و نزدیک‌شدن به شگفتی‌های جهان.</p>
+          <div class="orbit-annotation">DISCOVERY STARTS WITH A QUESTION</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / SOLAR SYSTEM -->
+    <section class="section solar" id="explore">
+      <div class="section-inner">
+        <div class="solar-head reveal">
+          <div><span class="eyebrow">رصدخانه تعاملی Orbit</span><h2 class="section-title">منظومه شمسی را از نو کشف کن.</h2></div>
+          <p class="section-copy solar-intro">از جهان آشنای زمین تا غول‌های یخی دوردست، هر سیاره داستانی منحصربه‌فرد دارد.</p>
+        </div>
+        <div class="solar-lab reveal">
+          <div class="orbit-stage" id="orbit-stage" aria-label="مدل تعاملی و نمادین منظومه شمسی">
+            <svg class="orbit-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <ellipse cx="500" cy="300" rx="66" ry="41"/><ellipse cx="500" cy="300" rx="112" ry="72"/><ellipse cx="500" cy="300" rx="160" ry="104"/><ellipse cx="500" cy="300" rx="211" ry="137"/><ellipse cx="500" cy="300" rx="270" ry="175"/><ellipse cx="500" cy="300" rx="335" ry="218"/><ellipse cx="500" cy="300" rx="405" ry="263"/><ellipse cx="500" cy="300" rx="475" ry="308"/>
+            </svg>
+            <div class="sun" aria-label="خورشید"></div>
+            <button class="planet-hit" data-planet="0" style="--x:56.6%;--y:48.3%" aria-label="انتخاب عطارد" aria-pressed="false"><span class="planet-body mercury"></span><span class="planet-tooltip">عطارد</span></button>
+            <button class="planet-hit" data-planet="1" style="--x:61.2%;--y:59.5%" aria-label="انتخاب زهره" aria-pressed="false"><span class="planet-body venus"></span><span class="planet-tooltip">زهره</span></button>
+            <button class="planet-hit" data-planet="2" style="--x:50%;--y:73.3%" aria-label="انتخاب زمین" aria-pressed="true"><span class="planet-body earth"></span><span class="planet-tooltip">زمین</span></button>
+            <button class="planet-hit" data-planet="3" style="--x:33.8%;--y:65%" aria-label="انتخاب مریخ" aria-pressed="false"><span class="planet-body mars"></span><span class="planet-tooltip">مریخ</span></button>
+            <button class="planet-hit" data-planet="4" style="--x:23.5%;--y:43.3%" aria-label="انتخاب مشتری" aria-pressed="false"><span class="planet-body jupiter"></span><span class="planet-tooltip">مشتری</span></button>
+            <button class="planet-hit" data-planet="5" style="--x:50%;--y:11.7%" aria-label="انتخاب زحل" aria-pressed="false"><span class="planet-body saturn"></span><span class="planet-tooltip">زحل</span></button>
+            <button class="planet-hit" data-planet="6" style="--x:80%;--y:32%" aria-label="انتخاب اورانوس" aria-pressed="false"><span class="planet-body uranus"></span><span class="planet-tooltip">اورانوس</span></button>
+            <button class="planet-hit" data-planet="7" style="--x:74%;--y:77%" aria-label="انتخاب نپتون" aria-pressed="false"><span class="planet-body neptune"></span><span class="planet-tooltip">نپتون</span></button>
+          </div>
+          <div class="solar-info" aria-live="polite">
+            <div class="planet-identity">
+              <span class="planet-id" id="planet-id">PLANET 03 / TERRESTRIAL</span>
+              <h3 id="planet-name">زمین</h3>
+              <p id="planet-description">تنها جهانی که تاکنون وجود حیات در آن تأیید شده است؛ سیاره‌ای سنگی با اقیانوس‌های گسترده، جو پویا و میدان مغناطیسی محافظ.</p>
+            </div>
+            <div class="planet-data">
+              <div class="planet-data-top">داده‌های منتخب سیاره</div>
+              <div class="planet-stats">
+                <div class="planet-stat"><span>میانگین فاصله از خورشید</span><strong id="planet-distance">۱۴۹٫۶ میلیون km</strong></div>
+                <div class="planet-stat"><span>قطر استوایی</span><strong id="planet-diameter">۱۲٬۷۴۲ km</strong></div>
+                <div class="planet-stat"><span>مدت یک شبانه‌روز</span><strong id="planet-day">۲۳h ۵۶m</strong></div>
+                <div class="planet-stat"><span>مدت یک سال سیاره‌ای</span><strong id="planet-year">۳۶۵٫۲۵ روز</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="planet-selector" id="planet-selector" role="group" aria-label="انتخاب سیاره">
+            <button class="planet-select" data-planet="0" aria-pressed="false">عطارد</button><button class="planet-select" data-planet="1" aria-pressed="false">زهره</button><button class="planet-select" data-planet="2" aria-pressed="true">زمین</button><button class="planet-select" data-planet="3" aria-pressed="false">مریخ</button><button class="planet-select" data-planet="4" aria-pressed="false">مشتری</button><button class="planet-select" data-planet="5" aria-pressed="false">زحل</button><button class="planet-select" data-planet="6" aria-pressed="false">اورانوس</button><button class="planet-select" data-planet="7" aria-pressed="false">نپتون</button>
+          </div>
+          <div class="planet-controls"><button type="button" id="planet-prev">← سیاره قبلی</button><span class="micro-label" id="planet-counter">03 / 08</span><button type="button" id="planet-next">سیاره بعدی →</button></div>
+          <p class="model-note">فاصله‌ها و اندازه مدارها در این مدل برای نمایش آموزشی نمادین هستند.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / COSMIC PERSPECTIVE -->
+    <section class="section cosmos" id="cosmos">
+      <div class="cosmos-art" aria-hidden="true"></div>
+      <div class="section-inner cosmos-content">
+        <div class="reveal"><span class="eyebrow">نگاهی به مقیاس کیهان</span><h2 class="section-title">ما در نقطه‌ای کوچک از جهانی بی‌انتها زندگی می‌کنیم.</h2><p class="section-copy">هرچه بیشتر به جهان نگاه می‌کنیم، پرسش‌های بزرگ‌تری پیش روی ما قرار می‌گیرند.</p></div>
+        <div class="cosmic-label reveal">حقایق علمی منتخب</div>
+        <div class="cosmic-stats reveal">
+          <div class="cosmic-stat"><strong data-count="149.6" data-decimals="1">۰</strong><span>فاصله متوسط زمین تا خورشید</span><small>میلیون کیلومتر</small></div>
+          <div class="cosmic-stat"><strong data-count="299792" data-decimals="0">۰</strong><span>سرعت نور در خلأ</span><small>کیلومتر بر ثانیه</small></div>
+          <div class="cosmic-stat"><strong data-count="8" data-decimals="0">۰</strong><span>تعداد سیاره‌های منظومه شمسی</span><small>سیاره</small></div>
+          <div class="cosmic-stat"><strong data-count="13.8" data-decimals="1">۰</strong><span>سن تقریبی جهان</span><small>میلیارد سال</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / FEATURES -->
+    <section class="section experience" id="features">
+      <div class="section-inner">
+        <div class="experience-intro reveal"><div><span class="eyebrow">تجربه‌ای فراتر از اطلاعات</span><h2 class="section-title">دانستن، وقتی جذاب می‌شود که تجربه‌اش کنی.</h2></div><p class="section-copy">Orbit اطلاعات نجومی را به مسیرهایی برای مشاهده، انتخاب، یادگیری و کشف تبدیل می‌کند.</p></div>
+        <div class="feature-layout">
+          <article class="feature feature-main reveal"><span class="micro-label">01 / EXPLORATION</span><h3>کاوش تعاملی</h3><p>سیاره‌ها را انتخاب کن، ویژگی‌هایشان را ببین و از نزدیک با همسایه‌های کیهانی زمین آشنا شو.</p><div class="feature-visual"><div class="mini-orbit"><div class="mini-sun"></div><div class="mini-planet"></div></div></div></article>
+          <article class="feature feature-data reveal reveal-delay-1"><span class="micro-label">02 / DATA</span><h3>داده‌های قابل فهم</h3><p>اطلاعات علمی را با ساختاری روشن، قابل‌فهم و همراه با نکات مهم مرور کن.</p><div class="data-visual"><i style="--h:30%"></i><i style="--h:52%"></i><i style="--h:42%"></i><i style="--h:78%"></i><i style="--h:63%"></i><i style="--h:92%"></i></div></article>
+          <article class="feature feature-path reveal reveal-delay-2"><span class="micro-label">03 / LEARNING PATHS</span><h3>مسیرهای یادگیری</h3><p>با انتخاب موضوع مورد علاقه‌ات، از مفاهیم مقدماتی تا پرسش‌های عمیق‌تر پیش برو.</p><div class="path-visual"><span></span><i></i><span></span><i></i><span></span><i></i><span></span></div></article>
+          <article class="feature feature-journal reveal"><span class="micro-label">04 / JOURNAL</span><h3>مجله کیهانی</h3><p>روایت‌ها و مقاله‌هایی درباره سیاره‌ها، ستاره‌ها، کهکشان‌ها و کشف‌های علمی را دنبال کن.</p><div class="journal-visual"></div></article>
+          <article class="feature feature-device reveal reveal-delay-1"><span class="micro-label">05 / MULTI-DEVICE</span><h3>تجربه چنددستگاهی</h3><p>تجربه کاوش را با رابطی هماهنگ و پاسخ‌گو در دسکتاپ، تبلت و موبایل دنبال کن.</p><div class="device-visual"></div></article>
+          <article class="feature feature-notebook reveal reveal-delay-2"><span class="micro-label">06 / MISSION LOG</span><h3>دفتر مأموریت</h3><p>موضوع‌های مورد علاقه‌ات را انتخاب کن و مسیرهای بعدی کاوش را مشخص کن.</p><div class="notebook-visual"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / MISSIONS -->
+    <section class="section missions" id="missions">
+      <div class="section-inner">
+        <div class="missions-top reveal"><div><span class="eyebrow">مأموریت بعدی تو</span><h2 class="section-title">هر پرسش، آغاز یک سفر تازه است.</h2></div><p class="section-copy">مسیر مورد علاقه‌ات را انتخاب کن و از دریچه‌ای تازه به جهان نگاه کن.</p></div>
+        <div class="mission-list">
+          <article class="mission-panel reveal"><div class="mission-copy"><span class="mission-no">MISSION 01</span><h3>منظومه شمسی</h3><p>از سیاره‌های سنگی تا غول‌های گازی، خانه کیهانی خودمان را بهتر بشناس.</p><button class="btn btn-outline" data-mission="solar">ورود به منظومه شمسی <span aria-hidden="true">←</span></button></div><div class="mission-art solar-art" aria-hidden="true"></div></article>
+          <article class="mission-panel reveal"><div class="mission-copy"><span class="mission-no">MISSION 02</span><h3>سفر به کهکشان‌ها</h3><p>از ساختار کهکشان‌ها تا خوشه‌های عظیم ستاره‌ای، مقیاس‌های بزرگ جهان را دنبال کن.</p><button class="btn btn-outline" data-mission="galaxy">کشف کهکشان‌ها <span aria-hidden="true">←</span></button></div><div class="mission-art galaxy-art" aria-hidden="true"><div class="galaxy-core"></div></div></article>
+          <article class="mission-panel reveal"><div class="mission-copy"><span class="mission-no">MISSION 03</span><h3>جهان‌های دوردست</h3><p>با سیاره‌های فراخورشیدی و پرسش‌های هنوز بی‌پاسخ درباره جهان آشنا شو.</p><button class="btn btn-outline" data-mission="exo">ورود به ناشناخته‌ها <span aria-hidden="true">←</span></button></div><div class="mission-art exo-art" aria-hidden="true"><div class="exo-orbit"><div class="exo-world"></div></div><div class="exo-star"></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / JOURNAL -->
+    <section class="section journal" id="blog">
+      <div class="section-inner">
+        <div class="journal-head reveal"><div><span class="eyebrow">مجله Orbit</span><h2 class="section-title">داستان‌هایی از آن‌سوی آسمان.</h2></div><p class="section-copy">از حلقه‌های زحل تا جست‌وجوی جهان‌های قابل سکونت، روایت‌هایی برای ذهن‌های کنجکاو.</p></div>
+        <article class="journal-featured reveal">
+          <div class="featured-art" aria-label="تصویر هنری سیاره زحل"><div class="saturn-large"></div></div>
+          <div class="featured-copy"><span class="article-category">راهنمای کیهان</span><h3>چرا زحل این‌همه حلقه دارد؟</h3><p>نگاهی به یکی از شگفت‌انگیزترین ساختارهای منظومه شمسی و پرسش‌هایی که حلقه‌های زحل برای دانشمندان ایجاد می‌کنند.</p><span class="article-meta">۵ دقیقه مطالعه · مقاله منتخب</span><button class="btn btn-outline" data-article="saturn">مطالعه مقاله <span aria-hidden="true">←</span></button></div>
+        </article>
+        <div class="article-grid">
+          <article class="article-card reveal"><span class="article-category">سیاره‌ها</span><h3>مریخ؛ جهانی سرخ و پر از پرسش</h3><p>چرا مریخ یکی از مهم‌ترین مقصدهای پژوهش‌های فضایی است؟</p><button class="text-link" data-article="mars">خواندن مقاله ←</button></article>
+          <article class="article-card reveal reveal-delay-1"><span class="article-category">جهان‌های دوردست</span><h3>چگونه سیاره‌های فراخورشیدی را پیدا می‌کنیم؟</h3><p>با روش‌هایی آشنا شو که به دانشمندان امکان شناسایی دنیاهای دوردست را می‌دهند.</p><button class="text-link" data-article="exoplanets">خواندن مقاله ←</button></article>
+          <article class="article-card reveal reveal-delay-2"><span class="article-category">زمین و فضا</span><h3>آیا جایی دیگر در جهان امکان حیات وجود دارد؟</h3><p>معیارهای علمی برای بررسی شرایط مناسب زندگی در سیاره‌های دیگر.</p><button class="text-link" data-article="life">خواندن مقاله ←</button></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 / MEMBERSHIP CONCEPTS -->
+    <section class="section pricing" id="pricing">
+      <div class="section-inner">
+        <div class="pricing-head reveal"><span class="eyebrow">مسیرهای پیشنهادی</span><h2 class="section-title">از نخستین قدم تا افق‌های دورتر.</h2><p class="section-copy">مسیرهای مفهومی برای تجربه‌های متفاوت یادگیری و کاوش.</p></div>
+        <div class="pricing-grid">
+          <article class="price-panel reveal"><span class="price-index">01 / START</span><h3>کاوشگر</h3><div class="price">رایگان</div><p>برای شروع شناخت جهان و تجربه مسیرهای پایه.</p><ul><li>دسترسی به کاوش پایه</li><li>اطلاعات سیاره‌های منتخب</li><li>مسیرهای مقدماتی</li></ul><button class="btn btn-outline" data-open-launcher>شروع کاوش</button></article>
+          <article class="price-panel featured reveal reveal-delay-1"><span class="price-index">02 / DEEPER</span><h3>کاوشگر پلاس</h3><div class="price">به‌زودی</div><p>برای کسانی که می‌خواهند عمیق‌تر یاد بگیرند.</p><ul><li>مسیرهای یادگیری گسترده‌تر</li><li>دفتر مأموریت پیشرفته</li><li>مجموعه‌های موضوعی</li></ul><button class="btn btn-light" data-membership="plus">اطلاع از عرضه</button></article>
+          <article class="price-panel reveal reveal-delay-2"><span class="price-index">03 / EDUCATION</span><h3>آکادمی</h3><div class="price">توافقی</div><p>برای کلاس‌ها، گروه‌های آموزشی و تجربه جمعی.</p><ul><li>مسیرهای گروهی آموزشی</li><li>محتوای متناسب با کلاس</li><li>پشتیبانی اختصاصی</li></ul><a class="btn btn-outline" href="#contact">ارتباط با ما</a></article>
+        </div>
+        <p class="concept-note">این بخش صرفاً نمایش مفهومی محصول است؛ در این نسخه حساب کاربری، اشتراک یا پردازش پرداخت واقعی فعال نیست.</p>
+      </div>
+    </section>
+
+    <!-- 09 / CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="section-inner contact-grid">
+        <div class="contact-copy reveal"><span class="eyebrow">ارتباط با Orbit</span><h2 class="section-title">هر کشف بزرگی با یک پرسش آغاز می‌شود.</h2><p class="section-copy">پیشنهاد، پرسش یا بازخوردت را با ما در میان بگذار. ایده‌های تازه می‌توانند آغاز مسیرهای تازه باشند.</p><div class="contact-annotation">LET'S START A CONVERSATION</div></div>
+        <form class="contact-form reveal reveal-delay-1" id="contact-form" novalidate>
+          <div class="form-row"><div class="field"><label for="contact-name">نام</label><input id="contact-name" name="name" autocomplete="name" placeholder="نام شما" required><span class="field-error" id="name-error"></span></div><div class="field"><label for="contact-email">ایمیل</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required><span class="field-error" id="email-error"></span></div></div>
+          <div class="field"><label for="contact-subject">موضوع</label><input id="contact-subject" name="subject" placeholder="موضوع پیام" required><span class="field-error" id="subject-error"></span></div>
+          <div class="field"><label for="contact-message">پیام</label><textarea id="contact-message" name="message" placeholder="چه چیزی در ذهن داری؟" minlength="20" required></textarea><span class="field-error" id="message-error"></span></div>
+          <div class="form-bottom"><span class="form-notice">این نسخه نمایشی به سرور ارسال پیام متصل نیست.</span><button class="btn btn-light" type="submit">آماده‌سازی پیام <span aria-hidden="true">←</span></button></div>
+          <div class="form-result" id="form-result" role="status" aria-live="polite"><strong>پیامت آماده است.</strong><p>متن زیر فقط در مرورگر ساخته شده است؛ برای ارسال، آن را کپی کن و در ایمیل خودت قرار بده.</p><pre id="prepared-message"></pre><button type="button" class="btn btn-outline" id="copy-message">کپی پیام</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10 / FINAL CTA -->
+    <section class="section final-cta" id="final-cta">
+      <div class="section-inner final-content reveal"><span class="eyebrow">سفر هنوز ادامه دارد</span><h2 class="section-title">جهان منتظر نگاه کنجکاو توست.</h2><p class="section-copy">یک مقصد انتخاب کن، یک پرسش مطرح کن و اولین قدم را به سوی ناشناخته‌ها بردار.</p><div class="final-buttons"><button class="btn btn-light" data-open-launcher>شروع یک مأموریت</button><a class="btn btn-outline" href="#home">بازگشت به بالای صفحه ↑</a></div></div>
+    </section>
+  </main>
+
+  <!-- 11 / FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><a class="footer-brand" href="#home" aria-label="Orbit — صفحه اصلی"><svg viewBox="0 0 26.9 16.6" fill="none" aria-hidden="true"><ellipse cx="13.25" cy="8.4" rx="13.2" ry="2.9" transform="rotate(-25 13.25 8.4)" stroke="currentColor" stroke-width="1.25"/><circle cx="13.25" cy="8.4" r="8.8" fill="#000"/><circle cx="13.25" cy="8.4" r="8.1" fill="currentColor"/><ellipse cx="13.25" cy="8.4" rx="13.2" ry="2.9" transform="rotate(-25 13.25 8.4)" stroke="#000" stroke-width=".9" stroke-dasharray="28.2 28.2"/><ellipse cx="13.25" cy="8.4" rx="13.2" ry="2.9" transform="rotate(-25 13.25 8.4)" stroke="currentColor" stroke-width="1.25" stroke-dasharray="28.2 28.2"/></svg><strong>Orbit</strong></a><p class="footer-description">Orbit؛ تجربه‌ای مفهومی برای کشف، یادگیری و شناخت شگفتی‌های جهان هستی.</p></div>
+        <div class="footer-col"><h4>کاوش</h4><a href="#about">آغاز کشف</a><a href="#explore">منظومه شمسی</a><a href="#cosmos">مقیاس کیهان</a><a href="#missions">مأموریت‌ها</a></div>
+        <div class="footer-col"><h4>مطالب</h4><a href="#features">تجربه Orbit</a><a href="#blog">مجله کیهانی</a><a href="#pricing">مسیرهای عضویت</a><a href="#demo" data-open-demo>پیش‌نمایش محصول</a></div>
+        <div class="footer-col"><h4>ارتباط</h4><a href="#contact">تماس با ما</a><a href="#try" data-open-launcher>شروع کاوش</a><a href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener">منابع آموزشی NASA ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© ۲۰۲۷ Orbit. تمامی حقوق محفوظ است.</span><span>ساخته‌شده برای ذهن‌های کنجکاو · <span class="latin">ORBIT / 2027</span></span></div>
+    </div>
+  </footer>
+
+  <!-- Mission launcher -->
+  <div class="overlay" id="try" role="presentation" aria-hidden="true">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="launcher-title" aria-describedby="launcher-description">
+      <button class="dialog-close" type="button" data-close-overlay aria-label="بستن پنجره">×</button>
+      <div class="launch-layout">
+        <div class="launch-graphic" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="launch-core"></div></div>
+        <div><span class="eyebrow">MISSION CONTROL / 01</span><h2 id="launcher-title">مأموریت تو از اینجا شروع می‌شود.</h2><p class="dialog-lead" id="launcher-description">اولین مسیر کاوش خودت را انتخاب کن.</p>
+          <button class="launch-choice" data-launch-choice="solar" aria-pressed="false"><span><strong>منظومه شمسی</strong><small>آشنایی نزدیک با همسایه‌های کیهانی زمین</small></span><span class="choice-no">01</span></button>
+          <button class="launch-choice" data-launch-choice="galaxy" aria-pressed="false"><span><strong>کهکشان‌ها</strong><small>سفر میان ساختارهای عظیم کیهانی</small></span><span class="choice-no">02</span></button>
+          <button class="launch-choice" data-launch-choice="exo" aria-pressed="false"><span><strong>سیاره‌های فراخورشیدی</strong><small>کاوش جهان‌هایی بیرون از منظومه شمسی</small></span><span class="choice-no">03</span></button>
+          <div class="launch-actions"><button type="button" class="btn btn-light" id="launch-continue" disabled>ورود به مدار</button><span class="form-notice">نسخه نمایشی؛ بدون ایجاد حساب کاربری واقعی</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Product demo -->
+  <div class="overlay" id="demo" role="presentation" aria-hidden="true">
+    <section class="dialog demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+      <div class="demo-top"><div><span class="micro-label">ORBIT / PRODUCT PREVIEW</span><h2 id="demo-title">پیش‌نمایش محیط Orbit</h2><p>یک نگاه تعاملی به تجربه کاوش؛ داده‌ها و امکانات این صفحه نمونه نمایشی هستند.</p></div><button class="dialog-close" type="button" data-close-overlay aria-label="بستن پنجره">×</button></div>
+      <div class="demo-tabs" role="tablist" aria-label="بخش‌های پیش‌نمایش">
+        <button class="demo-tab" role="tab" aria-selected="true" data-demo-tab="explore">محیط کاوش</button><button class="demo-tab" role="tab" aria-selected="false" data-demo-tab="map">نقشه کاوش</button><button class="demo-tab" role="tab" aria-selected="false" data-demo-tab="data">داده‌های کیهانی</button><button class="demo-tab" role="tab" aria-selected="false" data-demo-tab="log">دفتر مأموریت</button>
+      </div>
+      <div class="demo-content" id="demo-content" role="tabpanel" aria-live="polite"><h3>به محیط کاوش خوش آمدی</h3><p>یک مقصد را انتخاب کن و اطلاعات علمی آن را در یک نمای متمرکز دنبال کن.</p><div class="demo-mini-grid"><div class="demo-mini"><span>مقصدهای قابل مشاهده</span><strong>۰۸</strong><span>سیاره منظومه شمسی</span></div><div class="demo-mini"><span>مأموریت جاری</span><strong>EARTH</strong><span>بررسی خانه کیهانی ما</span></div><div class="demo-mini"><span>وضعیت کاوش</span><strong>READY</strong><span>آماده انتخاب مقصد</span></div></div><div class="demo-graphic" aria-hidden="true"></div></div>
+    </section>
+  </div>
+
+  <!-- Article reading overlay -->
+  <div class="overlay" id="article-overlay" role="presentation" aria-hidden="true">
+    <article class="dialog article-dialog" role="dialog" aria-modal="true" aria-labelledby="article-title"><button class="dialog-close" type="button" data-close-overlay aria-label="بستن مقاله">×</button><div class="article-reading" id="article-reading"></div></article>
+  </div>
+
+  <!-- Mission information overlay -->
+  <div class="overlay" id="info-overlay" role="presentation" aria-hidden="true">
+    <section class="dialog info-dialog" role="dialog" aria-modal="true" aria-labelledby="info-title"><button class="dialog-close" type="button" data-close-overlay aria-label="بستن پنجره">×</button><span class="eyebrow">EXPEDITION BRIEFING</span><h2 id="info-title">سفر به کهکشان‌ها</h2><div class="info-orbit" aria-hidden="true"></div><p class="info-copy" id="info-copy"></p><p class="form-notice">این تجربه یک معرفی آموزشی مفهومی است و داده زنده تلسکوپی نمایش نمی‌دهد.</p><div style="margin-top:22px"><button class="btn btn-light" type="button" data-close-overlay>متوجه شدم</button></div></section>
+  </div>
+
+  <script>
+    // Mobile navigation
+    (() => {
+      const bar = document.getElementById('site-bar');
+      const menuButton = document.getElementById('menu-btn');
+      const set = (open) => {
+        bar.dataset.open = open ? 'true' : 'false';
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'بستن منو' : 'منو');
+      };
+      set(false);
+      menuButton.addEventListener('click', (event) => { event.stopPropagation(); set(bar.dataset.open !== 'true'); });
+      document.addEventListener('click', (event) => { if (!bar.contains(event.target)) set(false); });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') set(false); });
+      bar.querySelectorAll('.sheet a').forEach(link => link.addEventListener('click', () => set(false)));
+    })();
+
+    // Background video playback retries
+    (() => {
+      const v = document.querySelector('video.sky');
+      if (!v) return;
+      v.muted = true;
+      const play = () => { if (v.paused) { const attempt = v.play(); if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {}); } };
+      play();
+      v.addEventListener('canplay', play);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+      let firstInteraction = false;
+      const firstPlay = () => { if (firstInteraction) return; firstInteraction = true; play(); ['pointerdown','touchstart','scroll'].forEach(type => window.removeEventListener(type, firstPlay)); };
+      ['pointerdown','touchstart','scroll'].forEach(type => window.addEventListener(type, firstPlay, { passive:true, once:true }));
+    })();
+
+    // Entrance animation: wait for fonts, then begin once.
+    (() => {
+      const root = document.documentElement;
+      if (!root.classList.contains('intro')) return;
+      let started = false;
+      let fallbackTimer;
+      const clean = () => { root.classList.remove('intro','intro-play'); clearTimeout(fallbackTimer); clearTimeout(window.__orbitIntroFailsafe); };
+      const start = () => {
+        if (started) return;
+        started = true;
+        root.classList.add('intro-play');
+        fallbackTimer = setTimeout(clean, 3000);
+      };
+      const ready = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(resolve => setTimeout(resolve, 700))]);
+      ready.then(() => requestAnimationFrame(() => requestAnimationFrame(start)));
+      document.querySelector('.cta .btn:last-child')?.addEventListener('animationend', event => { if (event.target === event.currentTarget) clean(); });
+    })();
+
+    // Scroll reveals and one-time cosmic counters
+    (() => {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = document.querySelectorAll('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) { revealItems.forEach(el => el.classList.add('in-view')); }
+      else {
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }
+        }), { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+        revealItems.forEach(el => observer.observe(el));
+      }
+      const counters = document.querySelectorAll('[data-count]');
+      const runCounter = el => {
+        if (el.dataset.done) return; el.dataset.done = '1';
+        const target = Number(el.dataset.count), decimals = Number(el.dataset.decimals || 0);
+        if (reduced) { el.textContent = target.toLocaleString('fa-IR',{minimumFractionDigits:decimals,maximumFractionDigits:decimals}); return; }
+        const start = performance.now(), duration = 1350;
+        const tick = now => { const t = Math.min(1,(now-start)/duration), eased = 1-Math.pow(1-t,3), value = target*eased; el.textContent = value.toLocaleString('fa-IR',{minimumFractionDigits:decimals,maximumFractionDigits:decimals}); if (t<1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      };
+      const stats = document.querySelector('.cosmic-stats');
+      if (stats && 'IntersectionObserver' in window && !reduced) { const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){ counters.forEach(runCounter); counterObserver.disconnect(); }}),{threshold:.25}); counterObserver.observe(stats); }
+      else counters.forEach(runCounter);
+    })();
+
+    // Solar system dataset and controls
+    (() => {
+      const planets = [
+        {name:'عطارد',id:'PLANET 01 / TERRESTRIAL',description:'کوچک‌ترین سیاره منظومه شمسی و نزدیک‌ترین سیاره به خورشید؛ جهانی سنگی با سطحی پوشیده از دهانه‌های برخوردی و تغییرات دمایی بسیار زیاد.',distance:'۵۷٫۹ میلیون km',diameter:'۴٬۸۷۹ km',day:'۵۸٫۶ روز زمینی',year:'۸۸ روز',type:'سنگی'},
+        {name:'زهره',id:'PLANET 02 / TERRESTRIAL',description:'سیاره‌ای سنگی با جوی بسیار چگال و عمدتاً دی‌اکسیدکربنی. اثر گلخانه‌ای شدید، زهره را به داغ‌ترین سیاره منظومه شمسی تبدیل کرده است.',distance:'۱۰۸٫۲ میلیون km',diameter:'۱۲٬۱۰۴ km',day:'۲۴۳ روز زمینی',year:'۲۲۵ روز',type:'سنگی'},
+        {name:'زمین',id:'PLANET 03 / TERRESTRIAL',description:'تنها جهانی که تاکنون وجود حیات در آن تأیید شده است؛ سیاره‌ای سنگی با اقیانوس‌های گسترده، جو پویا و میدان مغناطیسی محافظ.',distance:'۱۴۹٫۶ میلیون km',diameter:'۱۲٬۷۴۲ km',day:'۲۳h ۵۶m',year:'۳۶۵٫۲۵ روز',type:'سنگی'},
+        {name:'مریخ',id:'PLANET 04 / TERRESTRIAL',description:'جهانی سرد و بیابانی با سطحی سرخ‌رنگ، آتشفشان‌های عظیم و نشانه‌های زمین‌شناختی از حضور آب مایع در گذشته دور.',distance:'۲۲۷٫۹ میلیون km',diameter:'۶٬۷۷۹ km',day:'۲۴h ۳۷m',year:'۶۸۷ روز',type:'سنگی'},
+        {name:'مشتری',id:'PLANET 05 / GAS GIANT',description:'بزرگ‌ترین سیاره منظومه شمسی؛ غول گازی دارای نوارهای ابری، طوفان‌های عظیم و خانواده‌ای بزرگ از قمرها.',distance:'۷۷۸٫۶ میلیون km',diameter:'۱۳۹٬۸۲۰ km',day:'۹h ۵۶m',year:'۱۱٫۸۶ سال',type:'غول گازی'},
+        {name:'زحل',id:'PLANET 06 / GAS GIANT',description:'غول گازی مشهور به سامانه حلقه‌های گسترده و درخشانش. حلقه‌ها عمدتاً از ذرات یخ، سنگ و غبار با اندازه‌های گوناگون تشکیل شده‌اند.',distance:'۱٫۴۳ میلیارد km',diameter:'۱۱۶٬۴۶۰ km',day:'۱۰h ۳۳m',year:'۲۹٫۴۵ سال',type:'غول گازی'},
+        {name:'اورانوس',id:'PLANET 07 / ICE GIANT',description:'غولی یخی با رنگ آبی‌ـ‌سبز که محور چرخشش به‌شدت متمایل است؛ جو آن شامل هیدروژن، هلیوم و متان است.',distance:'۲٫۸۷ میلیارد km',diameter:'۵۰٬۷۲۴ km',day:'۱۷h ۱۴m',year:'۸۴ سال',type:'غول یخی'},
+        {name:'نپتون',id:'PLANET 08 / ICE GIANT',description:'دورترین سیاره شناخته‌شده منظومه شمسی؛ غولی یخی با بادهای بسیار سریع و جو آبی‌رنگ و پویا.',distance:'۴٫۵ میلیارد km',diameter:'۴۹٬۲۴۴ km',day:'۱۶h ۶m',year:'۱۶۴٫۸ سال',type:'غول یخی'}
+      ];
+      let current = 2;
+      const hits = [...document.querySelectorAll('.planet-hit')], selects = [...document.querySelectorAll('.planet-select')];
+      const setPlanet = index => {
+        current = (index + planets.length) % planets.length;
+        const p = planets[current];
+        document.getElementById('planet-id').textContent = p.id;
+        document.getElementById('planet-name').textContent = p.name;
+        document.getElementById('planet-description').textContent = p.description;
+        document.getElementById('planet-distance').textContent = p.distance;
+        document.getElementById('planet-diameter').textContent = p.diameter;
+        document.getElementById('planet-day').textContent = p.day;
+        document.getElementById('planet-year').textContent = p.year;
+        document.getElementById('planet-counter').textContent = String(current+1).padStart(2,'0')+' / 08';
+        [...hits,...selects].forEach(el => { const active = Number(el.dataset.planet) === current; el.setAttribute('aria-pressed',String(active)); if(el.classList.contains('planet-hit')) el.classList.toggle('dimmed',!active); });
+      };
+      [...hits,...selects].forEach(el => el.addEventListener('click',() => setPlanet(Number(el.dataset.planet))));
+      document.getElementById('planet-prev').addEventListener('click',()=>setPlanet(current-1));
+      document.getElementById('planet-next').addEventListener('click',()=>setPlanet(current+1));
+      document.getElementById('planet-selector').addEventListener('keydown',event=>{
+        if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();const direction=event.key==='ArrowLeft'?1:-1;setPlanet(current+direction);selects[current].focus();}
+      });
+      setPlanet(current);
+      window.orbitSelectPlanet = setPlanet;
+    })();
+
+    // Accessible overlay manager
+    (() => {
+      const overlays = [...document.querySelectorAll('.overlay')];
+      let activeOverlay = null, previousFocus = null;
+      const open = overlay => {
+        if(!overlay) return;
+        previousFocus = document.activeElement;
+        overlays.forEach(o=>{o.classList.remove('open');o.setAttribute('aria-hidden','true');});
+        overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');activeOverlay=overlay;
+        const focusable=overlay.querySelector('button:not([disabled]),a[href],input,textarea,[tabindex]:not([tabindex="-1"])');focusable?.focus();
+      };
+      const close = () => {if(!activeOverlay)return;activeOverlay.classList.remove('open');activeOverlay.setAttribute('aria-hidden','true');activeOverlay=null;document.body.classList.remove('modal-open');if(previousFocus&&previousFocus.focus)previousFocus.focus();};
+      document.querySelectorAll('[data-close-overlay]').forEach(btn=>btn.addEventListener('click',close));
+      overlays.forEach(overlay=>overlay.addEventListener('mousedown',event=>{if(event.target===overlay)close();}));
+      document.addEventListener('keydown',event=>{
+        if(!activeOverlay)return;
+        if(event.key==='Escape'){event.preventDefault();close();return;}
+        if(event.key==='Tab'){
+          const nodes=[...activeOverlay.querySelectorAll('button:not([disabled]),a[href],input,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+          if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];
+          if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+          else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+        }
+      });
+      window.orbitOpenOverlay=open;window.orbitCloseOverlay=close;
+      document.querySelectorAll('[data-open-launcher]').forEach(el=>el.addEventListener('click',event=>{event.preventDefault();open(document.getElementById('try'));}));
+      document.querySelectorAll('[data-open-demo]').forEach(el=>el.addEventListener('click',event=>{event.preventDefault();open(document.getElementById('demo'));}));
+    })();
+
+    // Mission launcher selections and routes
+    (() => {
+      const choices=[...document.querySelectorAll('[data-launch-choice]')],continueBtn=document.getElementById('launch-continue');let selected=null;
+      const descriptions={solar:'مسیر منظومه شمسی را باز کن و با هشت سیاره، ویژگی‌ها و جایگاه آن‌ها آشنا شو.',galaxy:'به ساختار کهکشان‌ها نگاه کن؛ از بازوهای مارپیچی تا اجتماع‌های عظیم ستاره‌ای.',exo:'با روش‌های کشف سیاره‌های فراخورشیدی و پرسش‌های علمی درباره جهان‌های دوردست آشنا شو.'};
+      choices.forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.launchChoice;choices.forEach(c=>c.setAttribute('aria-pressed',String(c===btn)));continueBtn.disabled=false;document.getElementById('launcher-description').textContent=descriptions[selected];}));
+      continueBtn.addEventListener('click',()=>{
+        if(!selected)return;window.orbitCloseOverlay();
+        if(selected==='solar'){window.orbitSelectPlanet?.(2);document.getElementById('explore').scrollIntoView({behavior:'smooth'});}
+        else if(selected==='galaxy'){showInfo('سفر به کهکشان‌ها','کهکشان‌ها مجموعه‌هایی عظیم از ستاره‌ها، گاز، غبار و ماده تاریک‌اند که گرانش آن‌ها را کنار هم نگه می‌دارد. کهکشان راه شیری، خانه منظومه شمسی، یک کهکشان مارپیچی میله‌ای است. شکل و اندازه کهکشان‌ها متفاوت است و برخورد و ادغام آن‌ها در مقیاس‌های کیهانی رخ می‌دهد.');}
+        else{showInfo('جهان‌های فراخورشیدی','سیاره فراخورشیدی به سیاره‌ای گفته می‌شود که به دور ستاره‌ای بیرون از منظومه شمسی می‌گردد. بسیاری از آن‌ها با روش گذر یا سرعت شعاعی شناسایی می‌شوند. قرارگرفتن در ناحیه موسوم به کمربند حیات به‌تنهایی وجود آب مایع یا حیات را ثابت نمی‌کند؛ برای ارزیابی زیست‌پذیری، عوامل بسیاری باید بررسی شوند.');}
+      });
+    })();
+
+    // Mission actions
+    function showInfo(title,copy){document.getElementById('info-title').textContent=title;document.getElementById('info-copy').textContent=copy;window.orbitOpenOverlay(document.getElementById('info-overlay'));}
+    document.querySelectorAll('[data-mission]').forEach(btn=>btn.addEventListener('click',()=>{
+      const type=btn.dataset.mission;
+      if(type==='solar'){window.orbitSelectPlanet?.(2);document.getElementById('explore').scrollIntoView({behavior:'smooth'});}
+      else if(type==='galaxy')showInfo('سفر به کهکشان‌ها','کهکشان‌ها ساختارهایی گرانشی از ستاره‌ها، گاز، غبار و ماده تاریک هستند. راه شیری یک کهکشان مارپیچی میله‌ای است و منظومه شمسی در یکی از بازوهای آن قرار دارد. در این تجربه مفهومی می‌توانی با شکل‌ها و مقیاس‌های متفاوت کهکشانی آشنا شوی.');
+      else showInfo('جهان‌های دوردست','بیش از یک راه برای یافتن سیاره‌های فراخورشیدی وجود دارد. در روش گذر، افت اندک روشنایی ستاره هنگام عبور سیاره از برابر آن اندازه‌گیری می‌شود. در روش سرعت شعاعی، حرکت کوچک ستاره بر اثر گرانش سیاره بررسی می‌شود. این روش‌ها به دانشمندان کمک می‌کنند جمعیت متنوعی از جهان‌های دوردست را مطالعه کنند.');
+    }));
+
+    // Product preview tabs
+    (() => {
+      const contents={
+        explore:{title:'به محیط کاوش خوش آمدی',copy:'یک مقصد را انتخاب کن و اطلاعات علمی آن را در یک نمای متمرکز دنبال کن.',stats:[['مقصدهای قابل مشاهده','۰۸','سیاره منظومه شمسی'],['مأموریت جاری','EARTH','بررسی خانه کیهانی ما'],['وضعیت کاوش','READY','آماده انتخاب مقصد']]},
+        map:{title:'نقشه کاوش',copy:'در این نمای شماتیک، جایگاه نسبی مقصدها و مسیرهای آموزشی را دنبال کن؛ این نقشه برای مسیریابی فضایی واقعی طراحی نشده است.',stats:[['ناحیه جاری','SOL','منظومه شمسی'],['نقاط ثبت‌شده','۱۲','نقطه نمونه در نقشه'],['مقیاس','SYMBOLIC','نمایش غیرمقیاس‌دار']]},
+        data:{title:'داده‌های کیهانی',copy:'مقایسه‌ای سریع از چند ویژگی علمی؛ مقادیر برای آشنایی عمومی گردآوری شده‌اند و داده زنده نیستند.',stats:[['سرعت نور','299,792','کیلومتر بر ثانیه'],['سن جهان','13.8B','سال، به‌صورت تقریبی'],['سیاره‌ها','08','در منظومه شمسی']]},
+        log:{title:'دفتر مأموریت',copy:'مسیرهای مورد علاقه‌ات را در یک دفتر محلی و نمایشی مرور کن. در این نسخه، اطلاعات در حساب کاربری ذخیره نمی‌شوند.',stats:[['مأموریت‌های ذخیره‌شده','۰۳','نمونه نمایشی'],['آخرین مقصد','SATURN','مرور حلقه‌های زحل'],['گام بعدی','READ','مطالعه مقاله علمی']]}
+      };
+      const tabs=[...document.querySelectorAll('[data-demo-tab]')],panel=document.getElementById('demo-content');
+      const update=key=>{const d=contents[key];tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.demoTab===key)));panel.innerHTML=`<h3>${d.title}</h3><p>${d.copy}</p><div class="demo-mini-grid">${d.stats.map(s=>`<div class="demo-mini"><span>${s[0]}</span><strong>${s[1]}</strong><span>${s[2]}</span></div>`).join('')}</div><div class="demo-graphic" aria-hidden="true"></div>`;};
+      tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>update(tab.dataset.demoTab));tab.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const next=(index+(event.key==='ArrowLeft'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();update(tabs[next].dataset.demoTab);}});});
+    })();
+
+    // Original, separate Persian articles
+    const articleData={
+      saturn:{category:'راهنمای کیهان',title:'چرا زحل این‌همه حلقه دارد؟',time:'۵ دقیقه مطالعه',intro:'حلقه‌های زحل یکی از چشمگیرترین ساختارهای منظومه شمسی‌اند؛ نواری پهناور از ذرات که در اطراف یک غول گازی گردش می‌کنند.',body:`<p>وقتی از فاصله دور به زحل نگاه می‌کنیم، حلقه‌های روشن آن مانند یک صفحه یکپارچه به نظر می‌رسند. اما این ساختار در واقع از شمار بسیار زیادی ذره تشکیل شده است؛ ذراتی که اندازه آن‌ها از دانه‌های ریز غبار تا قطعه‌های بزرگ‌تر یخ و سنگ تغییر می‌کند.</p><h3>حلقه‌ها از چه ساخته شده‌اند؟</h3><p>بخش عمده مواد حلقه‌های زحل از یخ آب تشکیل شده است. همین ترکیب باعث می‌شود حلقه‌ها نور خورشید را به‌خوبی بازتاب دهند. گرانش زحل ذرات را در مدارهایی پیرامون سیاره نگه می‌دارد و برهم‌کنش گرانشی قمرها نیز در شکل‌گیری شکاف‌ها، لبه‌ها و موج‌های موجود در حلقه‌ها نقش دارد.</p><h3>آیا حلقه‌ها همیشه همین‌جا بوده‌اند؟</h3><p>سن و منشأ دقیق حلقه‌ها همچنان موضوع پژوهش است. یکی از توضیح‌های علمی این است که بخشی از مواد حلقه‌ها ممکن است از بقایای یک جرم یخی یا قمر خردشده پدید آمده باشد. اندازه‌گیری‌ها و تحلیل داده‌های مأموریت کاسینی به دانشمندان کمک کرده‌اند ساختار و تحول این سامانه را بهتر بشناسند؛ بااین‌حال درباره جزئیات تاریخچه آن هنوز پرسش‌هایی وجود دارد.</p><h3>حلقه‌ها ثابت و بی‌حرکت نیستند</h3><p>ذرات حلقه با سرعت‌های مداری متفاوت حرکت می‌کنند و برخوردها و اثر گرانشی قمرها دائماً ساختار آن‌ها را تغییر می‌دهد. بنابراین حلقه‌های زحل را بهتر است یک سامانه پویا بدانیم، نه یک نوار جامد.</p><p>برای مطالعه بیشتر: <a href="https://science.nasa.gov/saturn/" target="_blank" rel="noopener">صفحه زحل در NASA Science</a> و <a href="https://science.nasa.gov/mission/cassini/" target="_blank" rel="noopener">مأموریت کاسینی</a>.</p>`},
+      mars:{category:'سیاره‌ها',title:'مریخ؛ جهانی سرخ و پر از پرسش',time:'۴ دقیقه مطالعه',intro:'مریخ به‌دلیل سطح سرخ، فصل‌ها، یخ‌های قطبی و نشانه‌های زمین‌شناختی آب گذشته، یکی از مهم‌ترین مقصدهای پژوهش سیاره‌ای است.',body:`<p>رنگ سرخ مریخ تا حد زیادی از مواد معدنی آهن‌دار موجود در خاک و غبار آن می‌آید. این سیاره روزی طولانی نزدیک به روز زمین دارد، اما سال آن تقریباً ۶۸۷ روز زمینی طول می‌کشد.</p><h3>ردپای آب در گذشته</h3><p>مدارگردها و مریخ‌نوردها نشانه‌هایی از بستر رودخانه‌های باستانی، دریاچه‌های دیرینه و کانی‌هایی یافته‌اند که معمولاً در حضور آب شکل می‌گیرند. این شواهد نشان می‌دهند مریخ آغازین محیط‌هایی داشته که از نظر زمین‌شناختی با امروز تفاوت داشته‌اند؛ اما وجود آب در گذشته به‌تنهایی به معنای وجود حیات نیست.</p><h3>چرا کاوش مریخ اهمیت دارد؟</h3><p>بررسی ترکیب سنگ‌ها، جو رقیق، آب یخ‌زده و تاریخ اقلیمی مریخ به دانشمندان کمک می‌کند تحول سیاره‌های سنگی را بهتر بفهمند. همچنین شناخت محیط مریخ برای برنامه‌ریزی مأموریت‌های آینده اهمیت دارد.</p><p>برای مطالعه بیشتر: <a href="https://science.nasa.gov/mars/" target="_blank" rel="noopener">راهنمای مریخ در NASA Science</a>.</p>`},
+      exoplanets:{category:'جهان‌های دوردست',title:'چگونه سیاره‌های فراخورشیدی را پیدا می‌کنیم؟',time:'۶ دقیقه مطالعه',intro:'سیاره‌های فراخورشیدی به دور ستاره‌هایی بیرون از منظومه شمسی می‌گردند. بیشتر آن‌ها را نه با دیدن مستقیم، بلکه از اثرشان بر نور یا حرکت ستاره میزبان می‌شناسیم.',body:`<p>یکی از موفق‌ترین روش‌ها، روش گذر است. اگر مدار سیاره از دید ما از جلوی ستاره میزبان عبور کند، روشنایی ستاره اندکی کاهش می‌یابد. تکرار منظم این افت روشنایی می‌تواند نشانه‌ای از حضور سیاره باشد و اطلاعاتی درباره اندازه تقریبی آن بدهد.</p><h3>روش سرعت شعاعی</h3><p>سیاره فقط تحت تأثیر گرانش ستاره نیست؛ سیاره نیز ستاره را اندکی می‌کشد. این حرکت کوچک در طیف نور ستاره به شکل جابه‌جایی ظریف خطوط طیفی دیده می‌شود. با تحلیل آن می‌توان درباره جرم حداقلی سیاره اطلاعات به دست آورد.</p><h3>دیدن مستقیم و روش‌های دیگر</h3><p>در شرایط خاص، ابزارهای پیشرفته می‌توانند نور خود سیاره را از نور بسیار شدید ستاره جدا کنند. روش‌های ریزهمگرایی گرانشی و تصویربرداری مستقیم نیز در کشف برخی سامانه‌ها نقش دارند. هر روش محدودیت‌های خودش را دارد و ترکیب چند روش تصویر دقیق‌تری فراهم می‌کند.</p><h3>آیا هر سیاره‌ای می‌تواند میزبان حیات باشد؟</h3><p>قرارگرفتن در ناحیه‌ای با دمای بالقوه مناسب فقط یکی از معیارهاست. جو، میدان مغناطیسی، فعالیت ستاره، ترکیب سطح و عوامل فراوان دیگری نیز اهمیت دارند؛ بنابراین کشف یک سیاره به معنی کشف حیات نیست.</p><p>برای مطالعه بیشتر: <a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">مرکز آموزش سیاره‌های فراخورشیدی NASA</a>.</p>`},
+      life:{category:'زمین و فضا',title:'آیا جایی دیگر در جهان امکان حیات وجود دارد؟',time:'۵ دقیقه مطالعه',intro:'پرسش درباره حیات بیرون از زمین یکی از پرسش‌های بزرگ علم است. تا امروز هیچ مدرک تأییدشده‌ای از حیات فرازمینی در دست نیست، اما جست‌وجوهای علمی ادامه دارند.',body:`<p>برای بررسی امکان حیات، دانشمندان محیط‌هایی را مطالعه می‌کنند که ممکن است آب مایع، منابع انرژی و عناصر شیمیایی ضروری را در اختیار داشته باشند. زمین تنها نمونه شناخته‌شده از جهانی است که در آن حیات شکل گرفته و پایدار مانده است؛ به همین دلیل معیارهای ما هنوز تا حدی بر پایه شناخت همین سیاره‌اند.</p><h3>آب مایع؛ مهم اما کافی نیست</h3><p>وجود آب مایع می‌تواند برای حیات شبیه حیات زمینی اهمیت داشته باشد، اما به‌تنهایی کافی نیست. پایداری محیط، شیمی مناسب، دسترسی به انرژی و زمان کافی برای فرایندهای زیستی نیز مطرح‌اند. حتی در منظومه شمسی، قمرهای یخی مانند اروپا و انسلادوس به دلیل شواهد وجود اقیانوس‌های زیرسطحی مورد توجه پژوهشگران هستند.</p><h3>جست‌وجوی نشانه‌های زیستی</h3><p>دانشمندان با بررسی ترکیب جو سیاره‌های دوردست، سطح اجرام منظومه شمسی و نمونه‌های فضایی به دنبال نشانه‌هایی می‌گردند که ممکن است با فرایندهای زیستی مرتبط باشند. هر نشانه باید با دقت بررسی شود، زیرا فرایندهای غیرزیستی نیز می‌توانند برخی گازها یا الگوها را ایجاد کنند.</p><h3>پاسخ علمی فعلاً چیست؟</h3><p>پاسخ صادقانه این است که هنوز نمی‌دانیم. نبود شواهد تأییدشده به معنی ناممکن‌بودن حیات نیست؛ بلکه نشان می‌دهد این پرسش به مشاهده‌های دقیق‌تر و پژوهش بیشتر نیاز دارد.</p><p>برای مطالعه بیشتر: <a href="https://science.nasa.gov/astrobiology/" target="_blank" rel="noopener">برنامه اخترزیست‌شناسی NASA</a>.</p>`}
+    };
+    (() => {
+      const overlay=document.getElementById('article-overlay'),reading=document.getElementById('article-reading');
+      const openArticle=key=>{const a=articleData[key];if(!a)return;reading.innerHTML=`<span class="article-category">${a.category}</span><h2 id="article-title">${a.title}</h2><div class="reading-meta">${a.time} · مجله Orbit</div><div class="article-body"><p><strong>${a.intro}</strong></p>${a.body}</div><div class="related-articles"><h3>مطالب مرتبط</h3><button data-related="saturn">چرا زحل این‌همه حلقه دارد؟</button><button data-related="mars">مریخ؛ جهانی سرخ و پر از پرسش</button><button data-related="exoplanets">چگونه سیاره‌های فراخورشیدی را پیدا می‌کنیم؟</button><button data-related="life">آیا جایی دیگر در جهان امکان حیات وجود دارد؟</button></div>`;window.orbitOpenOverlay(overlay);};
+      document.querySelectorAll('[data-article]').forEach(btn=>btn.addEventListener('click',()=>openArticle(btn.dataset.article)));
+      reading.addEventListener('click',event=>{const button=event.target.closest('[data-related]');if(button)openArticle(button.dataset.related);});
+    })();
+
+    // Membership concept buttons: no payment or real subscription is implied.
+    document.querySelectorAll('[data-membership="plus"]').forEach(btn=>btn.addEventListener('click',()=>showInfo('کاوشگر پلاس؛ به‌زودی','این گزینه بخشی از طرح مفهومی Orbit است. در نسخه فعلی امکان ثبت‌نام، خرید اشتراک یا پرداخت وجود ندارد. برای دنبال‌کردن توسعه ایده می‌توانی از فرم ارتباط استفاده کنی.')));
+
+    // Contact form: validate and create a local copyable message, never submit to a server.
+    (() => {
+      const form=document.getElementById('contact-form'),fields={name:document.getElementById('contact-name'),email:document.getElementById('contact-email'),subject:document.getElementById('contact-subject'),message:document.getElementById('contact-message')};
+      const errors={name:document.getElementById('name-error'),email:document.getElementById('email-error'),subject:document.getElementById('subject-error'),message:document.getElementById('message-error')};
+      const result=document.getElementById('form-result'),prepared=document.getElementById('prepared-message');let messageText='';
+      const validate=()=>{
+        let valid=true;Object.keys(fields).forEach(key=>{fields[key].setAttribute('aria-invalid','false');errors[key].textContent='';});
+        const name=fields.name.value.trim(),email=fields.email.value.trim(),subject=fields.subject.value.trim(),message=fields.message.value.trim();
+        if(!name){errors.name.textContent='لطفاً نام را وارد کن.';fields.name.setAttribute('aria-invalid','true');valid=false;}
+        if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){errors.email.textContent='یک نشانی ایمیل معتبر وارد کن.';fields.email.setAttribute('aria-invalid','true');valid=false;}
+        if(!subject){errors.subject.textContent='موضوع پیام را وارد کن.';fields.subject.setAttribute('aria-invalid','true');valid=false;}
+        if(message.length<20){errors.message.textContent='پیام باید دست‌کم ۲۰ نویسه داشته باشد.';fields.message.setAttribute('aria-invalid','true');valid=false;}
+        return valid;
+      };
+      form.addEventListener('submit',event=>{event.preventDefault();if(!validate()){result.classList.remove('show');const first=form.querySelector('[aria-invalid="true"]');first?.focus();return;}
+        messageText=`پیام برای Orbit\n\nنام: ${fields.name.value.trim()}\nایمیل: ${fields.email.value.trim()}\nموضوع: ${fields.subject.value.trim()}\n\n${fields.message.value.trim()}\n\n— ساخته‌شده در نسخه نمایشی Orbit`;
+        prepared.textContent=messageText;result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+      document.getElementById('copy-message').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(messageText);document.getElementById('copy-message').textContent='کپی شد';}catch(_){const range=document.createRange();range.selectNodeContents(prepared);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);document.getElementById('copy-message').textContent='متن را انتخاب کن و کپی کن';}});
+      Object.values(fields).forEach(field=>field.addEventListener('input',()=>{field.setAttribute('aria-invalid','false');const key=field.name;errors[key].textContent='';}));
+    })();
+
+    // Anchor actions and graceful navigation
+    document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+      const id=link.getAttribute('href');if(!id||id==='#'||link.hasAttribute('data-open-launcher')||link.hasAttribute('data-open-demo'))return;
+      const target=document.querySelector(id);if(target){event.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',id);}
+    }));
+  </script>
+</body>
+</html>
