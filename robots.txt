@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moein009.github.io/orbit-portfolio/sitemap.xml
